@@ -229,6 +229,100 @@ button:active,.nav-btn:active,.chat-item:active,.collapse-mini:active,.group-col
 .picker-item.selected{background:var(--soft);font-weight:600}.picker-item.selected i{opacity:1}
 .picker-item.none{color:var(--muted)}
 .picker-empty{padding:12px;color:var(--muted);font-size:12px}
+.msg-basic{margin:0 0 .9em}.msg-basic:last-child{margin-bottom:0}
+.msg-h{font-weight:700;line-height:1.45;margin:1.1em 0 .5em;white-space:normal}.msg-h:first-child{margin-top:0}
+.msg-h1{font-size:1.45em}.msg-h2{font-size:1.28em}.msg-h3{font-size:1.14em}.msg-h4,.msg-h5,.msg-h6{font-size:1em}
+.msg-list{margin:.5em 0 .9em;padding-left:1.5em;white-space:normal}.msg-list li{margin:.2em 0;line-height:1.75}.msg-list .msg-list{margin:.2em 0}
+.msg-task{margin-right:2px}
+.msg-hr{border:0;border-top:1px solid var(--line);margin:1.1em 0}
+.msg-table-wrap{overflow-x:auto;margin:.8em 0;white-space:normal;-webkit-overflow-scrolling:touch;max-width:100%}
+.msg-table{border-collapse:collapse;min-width:100%;font-size:.93em}.msg-table th,.msg-table td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top;line-height:1.6}.msg-table th{background:var(--soft);font-weight:650;white-space:nowrap}
+.msg-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1px 5px;overflow-wrap:anywhere}
+.msg-html{white-space:normal;overflow-wrap:anywhere;margin:.7em 0;line-height:1.7}.msg-html img,.msg-img{max-width:100%;height:auto;border-radius:8px;vertical-align:middle}
+.msg-html table{border-collapse:collapse;max-width:100%}.msg-html td,.msg-html th{padding:4px 8px}
+.msg-body a,.offline-msg-content a{text-decoration:underline;text-underline-offset:3px;word-break:break-all}.msg-body a{color:inherit}
+.msg-body del,.offline-msg-content del{opacity:.6}.msg-body mark,.offline-msg-content mark{background:#ffe58a88;color:inherit;padding:0 2px;border-radius:3px}
+.msg-quote+.msg-quote{margin-top:-4px}
+.msg-textbox.is-code .msg-textbox-content{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6}
+.msg-textbox{max-width:100%}.msg-textbox-content{overflow-x:auto}
+/* ---------- 线下美化 ---------- */
+body.offline-skin .topbar{display:none}
+.offline-chat-container{--o-bg:#fafafa;--o-card:#fff;--o-user:#f4f4f5;--o-text:#171717;--o-mut:#8b8b8b;--o-line:#e5e5e5;--o-soft:#f0f0f0;--o-ink:#000;--o-ink-fg:#fff}
+body.dark .offline-chat-container{--o-bg:#0a0a0a;--o-card:#171717;--o-user:#212121;--o-text:#ededed;--o-mut:#9a9a9a;--o-line:#2a2a2a;--o-soft:#262626;--o-ink:#fff;--o-ink-fg:#000}
+:where(.offline-chat-container){position:relative;display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden;transform:translateZ(0);background:var(--o-bg);color:var(--o-text)}
+:where(.offline-chat-container) .offline-wallpaper{position:fixed;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center}
+:where(.offline-chat-container) .offline-head{position:sticky;top:0;z-index:30;flex:none;background:var(--o-card);border-bottom:1px solid var(--o-line);padding-top:env(safe-area-inset-top,0px);user-select:none;-webkit-user-select:none;color:var(--o-text)}
+:where(.offline-chat-container) .offline-head-bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 16px;min-height:44px}
+:where(.offline-chat-container) .offline-head button{display:inline-flex;align-items:center;justify-content:center;padding:5px;border-radius:8px;color:inherit;font-size:13px}
+:where(.offline-chat-container) .offline-head h1{margin:0;font-size:14px;font-weight:600;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(.offline-chat-container) .justify-self-start{justify-self:start}
+:where(.offline-chat-container) .justify-self-end{justify-self:end}
+:where(.offline-chat-container) .text-center{text-align:center}
+:where(.offline-chat-container) .flex{display:flex;align-items:center;gap:.25rem}
+:where(.offline-chat-container) .chat-head-avatar{width:24px;height:24px;border-radius:50%;overflow:hidden;vertical-align:middle;margin-right:6px}
+:where(.offline-chat-container) .chat-head-avatar>*{width:100%;height:100%;border-radius:50%;object-fit:cover}
+:where(.offline-chat-container) .offline-scroll-host{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+:where(.offline-chat-container) .offline-scroll{max-width:36rem;margin:0 auto;padding:1rem 1rem var(--offline-input-h,8rem)}
+:where(.offline-chat-container) .offline-scroll>:not(:first-child){margin-top:1rem}
+:where(.offline-chat-container) .offline-msg-bubble{background:var(--o-card);border:1px solid var(--o-line);border-radius:1rem;box-shadow:0 1px 2px rgba(0,0,0,.05);padding:1rem}
+:where(.offline-chat-container) .offline-msg-bubble>:not(:first-child){margin-top:.625rem}
+:where(.offline-chat-container) .offline-msg-user{background:var(--o-user)}
+:where(.offline-chat-container) .offline-msg-bubble.ring-2{box-shadow:0 0 0 2px var(--o-ink)}
+:where(.offline-chat-container) .offline-msg-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:.5rem;border-bottom:1px solid var(--o-line)}
+:where(.offline-chat-container) .offline-msg-who{display:flex;align-items:center;gap:8px;min-width:0}
+:where(.offline-chat-container) .offline-msg-avatar{width:32px;height:32px;border-radius:12px;object-fit:cover;flex:none;border:1px solid var(--o-line);box-shadow:0 1px 1px rgba(0,0,0,.04)}
+:where(.offline-chat-container) .off-ph{display:inline-flex;align-items:center;justify-content:center;background:var(--o-soft);color:var(--o-text);font-size:13px;font-weight:700}
+:where(.offline-chat-container) .offline-msg-avatar.off-lg{width:56px;height:56px;border-radius:50%;font-size:20px}
+:where(.offline-chat-container) button.offline-msg-avatar-btn{display:inline-flex;padding:0;flex:none;cursor:pointer}
+:where(.offline-chat-container) .offline-msg-name{font-size:12px;font-weight:700;cursor:pointer}
+:where(.offline-chat-container) .off-fav{color:#f59e0b;display:inline-flex}.off-fav svg{fill:currentColor}
+:where(.offline-chat-container) .offline-msg-meta{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--o-mut);flex:none}
+:where(.offline-chat-container) .offline-msg-no{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+:where(.offline-chat-container) .offline-msg-copy,:where(.offline-chat-container) .offline-msg-more{display:inline-flex;padding:4px;border-radius:6px;color:var(--o-mut)}
+:where(.offline-chat-container) .offline-msg-more{display:none}
+:where(.offline-chat-container) .offline-msg-body>:not(:first-child){margin-top:.75rem}
+:where(.offline-chat-container) .offline-msg-content{font-size:14px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+:where(.offline-chat-container) .offline-msg-actions{display:flex;align-items:center;justify-content:flex-end;gap:2px;flex-wrap:wrap;font-size:11px;padding-top:.5rem;border-top:1px solid var(--o-line)}
+:where(.offline-chat-container) .offline-msg-actions button{display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:8px;color:var(--o-mut);white-space:nowrap;flex:none}
+:where(.offline-chat-container) .offline-msg-actions .off-del:hover,:where(.offline-chat-container) .off-del{color:#e5484d}
+:where(.offline-chat-container) .offline-msg-actions button:not(.off-del){color:var(--o-mut)}
+.offline-msg-content .msg-narration,.offline-msg-content .msg-basic{color:inherit;margin:0 0 .7em;line-height:inherit}
+.offline-msg-content>:last-child{margin-bottom:0}
+.offline-msg-content .msg-quote{font-weight:inherit;border-left:3px solid var(--o-line);margin:.5em 0}
+.offline-msg-content .msg-thought{margin:0 0 .6em}
+.offline-msg-content .msg-textbox{background:var(--o-soft);border-color:var(--o-line);margin:.6em 0}
+.offline-msg-content .msg-code,.offline-msg-content .msg-table th{background:var(--o-soft);border-color:var(--o-line)}
+.offline-msg-content .msg-table th,.offline-msg-content .msg-table td{border-color:var(--o-line)}
+:where(.offline-chat-container) .offline-gen{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--o-mut)}
+.off-spin{animation:offSpin 1s linear infinite}@keyframes offSpin{to{transform:rotate(360deg)}}
+:where(.offline-chat-container) .border-t{border-top:1px solid var(--o-line);padding-top:.75rem}
+:where(.offline-chat-container) .grid{display:grid;grid-template-columns:1fr;gap:.5rem}
+:where(.offline-chat-container .offline-msg-body .grid) button{display:block;width:100%;text-align:left;padding:.6rem .75rem;border:1px solid var(--o-line);background:var(--o-card);color:var(--o-text);font-size:12px;line-height:1.6}
+:where(.offline-chat-container) .rounded-xl{border-radius:.75rem}
+:where(.offline-chat-container .offline-msg-body .grid) button span{display:block;font-size:10px;font-weight:700;color:var(--o-mut);letter-spacing:.06em;margin-bottom:2px}
+:where(.offline-chat-container .offline-msg-body .grid) button p{margin:0}
+:where(.offline-chat-container) .offline-branch-title{font-size:11px;font-weight:700;color:var(--o-mut);margin-bottom:.5rem}
+:where(.offline-chat-container) .offline-branch-refresh{margin-top:.5rem;font-size:11px;color:var(--o-mut);padding:4px 2px}
+:where(.offline-chat-container) .offline-scroll>.text-center{padding:3rem 1rem}
+:where(.offline-chat-container) .offline-scroll>.text-center .space-y-1{margin-top:.75rem}
+:where(.offline-chat-container) .offline-scroll>.text-center h4{margin:0 0 4px;font-size:15px}
+:where(.offline-chat-container) .offline-scroll>.text-center p{margin:0;font-size:12px;color:var(--o-mut)}
+:where(.offline-chat-container) .offline-scroll>.text-center .flex{justify-content:center;gap:8px;margin-top:1rem}
+:where(.offline-chat-container) .offline-scroll>.text-center .flex button{padding:8px 14px;border-radius:12px;font-size:12px;font-weight:700;background:var(--o-ink);color:var(--o-ink-fg)}
+:where(.offline-chat-container) .offline-input-container{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--o-card);border-top:1px solid var(--o-line);padding:.625rem .625rem calc(.5rem + env(safe-area-inset-bottom,0px))}
+:where(.offline-chat-container) .offline-input-box{max-width:36rem;margin:0 auto;display:flex;align-items:flex-end;gap:.5rem}
+:where(.offline-chat-container) .offline-input-field{flex:1;display:flex;align-items:center;background:var(--o-soft);border:1px solid var(--o-line);border-radius:.75rem;padding:.5rem .75rem;transition:border-color .15s;min-width:0}
+:where(.offline-chat-container) .offline-input-field:focus-within{border-color:var(--o-ink)}
+:where(.offline-chat-container .offline-input-field) textarea{width:100%;min-height:22px;max-height:45vh;border:0;background:transparent;color:inherit;padding:0;margin:0;resize:none;outline:none;line-height:1.6;font-size:16px;border-radius:0}
+:where(.offline-chat-container) .offline-input-send{flex:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:.75rem;background:var(--o-ink);color:var(--o-ink-fg);box-shadow:0 2px 6px rgba(0,0,0,.15);transition:transform .1s,opacity .15s}
+:where(.offline-chat-container) .offline-input-send:active{transform:scale(.95)}
+:where(.offline-chat-container) .offline-input-send:disabled{opacity:.4}
+:where(.offline-chat-container) .offline-multibar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--o-card);border-top:1px solid var(--o-line);padding:.75rem .75rem calc(.75rem + env(safe-area-inset-bottom,0px))}
+:where(.offline-chat-container) .offline-multibar-in{max-width:36rem;margin:0 auto;display:flex;gap:.5rem}
+:where(.offline-chat-container) .offline-multibar-in button{flex:1;padding:.6rem 0;border-radius:.75rem;font-size:12px;font-weight:700;border:1px solid var(--o-line);background:var(--o-card);color:var(--o-text)}
+:where(.offline-chat-container) .offline-multibar-in .off-del{color:#e5484d}
+@media (pointer:coarse){:where(.offline-chat-container) .offline-msg-actions button{padding:8px 9px;min-height:34px}:where(.offline-chat-container) .offline-msg-copy,:where(.offline-chat-container) .offline-msg-more{padding:8px}}
+
 </style>
 </head>
 <body>
@@ -277,10 +371,10 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function plainContent(v){if(v==null)return '';if(typeof v==='string')return v;if(Array.isArray(v))return v.map(x=>typeof x==='string'?x:(x?.text??x?.content??'')).filter(Boolean).join('\n');if(typeof v==='object')return v.text??v.content??(v.type==='text'?'':JSON.stringify(v));return String(v)}
 function renderMessageContent(v){if(Array.isArray(v))return v.map(part=>{if(typeof part==='string')return renderRichText(part);const typ=String(part?.type||'').toLowerCase(),t=plainContent(part);if(/reason|think/.test(typ))return `<details class="msg-thought"><summary>已思考</summary><div class="msg-thought-body">${esc(t)}</div></details>`;if(typ==='text'||typ==='output_text')return renderRichText(t);if(typ==='code')return `<div class="msg-textbox"><div class="msg-textbox-label"><span>CODE</span><button class="msg-textbox-copy" onclick="copyTextBlock(this)">复制</button></div><div class="msg-textbox-content">${esc(t)}</div></div>`;if(t)return renderRichText(t);return ''}).join('');return renderRichText(plainContent(v))}
-function renderRichText(raw){let text=String(raw||'').replace(/\r\n?/g,'\n'),html='',last=0;const re=/```([a-zA-Z0-9_-]*)\s*\n?([\s\S]*?)```|<think(?:ing)?>([\s\S]*?)<\/think(?:ing)?>/gi;const hasFormat=/```|<think(?:ing)?>|^\s*>|^\s*#{1,6}\s|^\s*\*\*[^*]{1,40}\*\*[：:]|^\s*\*\*[^*]{1,40}\*\*/m.test(text);const renderPart=x=>hasFormat?renderPlainParagraphs(x):renderBasicParagraphs(x);let m;while((m=re.exec(text))){html+=renderPart(text.slice(last,m.index));if(m[3]!==undefined)html+=`<details class="msg-thought"><summary>已思考</summary><div class="msg-thought-body">${esc(m[3].trim())}</div></details>`;else{const lang=(m[1]||'text').trim()||'text',body=m[2].replace(/\n$/,'');html+=`<div class="msg-textbox"><div class="msg-textbox-label"><span>${esc(lang.toUpperCase())}</span><button class="msg-textbox-copy" onclick="copyTextBlock(this)">复制</button></div><div class="msg-textbox-content">${esc(body)}</div></div>`}last=re.lastIndex}html+=renderPart(text.slice(last));return html}
-function renderBasicParagraphs(text){if(!text)return '';return String(text).split(/\n\s*\n/).map(block=>block.trim()).filter(Boolean).map(block=>`<div class="msg-basic">${esc(block).replace(/\n/g,'<br>')}</div>`).join('')}
-function inlineFormat(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'$1')}
-function renderPlainParagraphs(text){if(!text)return '';const blocks=text.split(/\n\s*\n/),out=[];for(let block of blocks){block=block.trim();if(!block)continue;const lines=block.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)continue;const clean=lines.map(x=>x.replace(/^#{1,6}\s*/,''));const isDialogue=clean.every(x=>/^>/.test(x)||/^(?:\*\*[^*]{1,30}\*\*|[^：:]{1,18})[：:]/.test(x)||/^[“「『"][\s\S]*[”」』"]$/.test(x));if(isDialogue){for(const rawLine of clean){let line=rawLine.replace(/^>\s?/,'');const speaker=line.match(/^(?:\*\*(.{1,30}?)\*\*|([^：:]{1,18}))[：:](.*)$/);if(speaker){const name=speaker[1]||speaker[2],speech=(speaker[3]||'').trim();out.push(`<blockquote class="msg-quote"><strong>${esc(name)}：</strong>${inlineFormat(speech)}</blockquote>`)}else out.push(`<blockquote class="msg-quote">${inlineFormat(line)}</blockquote>`)}continue;}const formatted=clean.map(inlineFormat).join('<br>');out.push(`<div class="msg-narration">${formatted}</div>`)}return out.join('')}
+
+
+
+
 async function copyTextBlock(btn){const text=btn.closest('.msg-textbox')?.querySelector('.msg-textbox-content')?.innerText||'';try{await navigator.clipboard.writeText(text);toast('文本已复制')}catch{toast('复制失败，请长按文本复制')}}
 const blank=()=>({chats:[],chars:[],uus:[],simulators:[],uiState:{},worldBooks:[],api:{url:'',key:'',model:'',temperature:0.8,max_tokens:2048,context:24},apiPresets:[],theme:'light',themePalette:'white',github:{owner:'',repo:'',branch:'main',token:'',path:'story-backups'}});
 let db;try{db=JSON.parse(localStorage.getItem('story_db_v1'))||blank()}catch(e){db=blank()}
@@ -295,14 +389,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&_saveDirty
 function toast(t){$('#toastRoot').innerHTML=`<div class="toast">${esc(t)}</div>`;setTimeout(()=>$('#toastRoot').innerHTML='',2300)}
 function themeIcon(){return db.theme==='dark'?'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.7 8.7 0 1 0 20.2 15.2Z"/></svg>':'<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'}
 function updateThemeIcons(){document.querySelectorAll('.theme-glyph').forEach(b=>b.innerHTML=themeIcon())}
-function applyTheme(){document.body.classList.toggle('dark',db.theme==='dark');document.body.dataset.palette=db.themePalette||'white'}
+function applyTheme(){document.body.classList.toggle('dark',db.theme==='dark');document.documentElement.classList.toggle('dark',db.theme==='dark');document.body.dataset.palette=db.themePalette||'white'}
 function toggleTheme(){db.theme=db.theme==='dark'?'light':'dark';applyTheme();updateThemeIcons();save()}
 applyTheme();
 function toggleSidebar(){const open=$('#sidebar').classList.toggle('open');$('#sidebarBackdrop').classList.toggle('show',open)}
 function closeSidebar(){$('#sidebar').classList.remove('open');$('#sidebarBackdrop').classList.remove('show')}
 function showPage(p){page=p;closeSidebar();document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#chatMenuBtn').classList.toggle('hidden',p!=='chat');render()}
 function setTop(t,s=''){ setQuickAdd('');$('#topTitle').innerHTML=`${esc(t)}${s?`<div class="top-sub">${esc(s)}</div>`:''}`}
-function render(){renderSidebar();if(page==='chat')renderChat();else if(page==='chars'||page==='uus')renderLibrary(page);else if(page==='simulators')renderSimulators();else if(page==='worldbooks')renderWorldBooks();else if(page==='commands')renderCommands();else if(page==='api')renderApi();else if(page==='settings')renderSettingsHub();else if(page==='data')renderDataPage();else if(page==='theme')renderThemePage();else if(page==='verify')renderVerify();else if(page==='changelog')renderChangelog();else if(page==='usage')renderUsage();else renderChats()}
+function render(){if(page!=='chat')document.body.classList.remove('offline-skin');renderSidebar();if(page==='chat')renderChat();else if(page==='chars'||page==='uus')renderLibrary(page);else if(page==='simulators')renderSimulators();else if(page==='worldbooks')renderWorldBooks();else if(page==='commands')renderCommands();else if(page==='api')renderApi();else if(page==='settings')renderSettingsHub();else if(page==='data')renderDataPage();else if(page==='theme')renderThemePage();else if(page==='offline')renderOfflinePage();else if(page==='verify')renderVerify();else if(page==='changelog')renderChangelog();else if(page==='usage')renderUsage();else renderChats()}
 function renderSidebar(){
  const sorted=[...db.chats].sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.updated||0)-(a.updated||0));
  const q=(chatSearchTerm||'').trim().toLowerCase(),matches=c=>(c.title||'新聊天').toLowerCase().includes(q);
@@ -654,6 +748,7 @@ function setChatOpening(i){const c=db.chats.find(x=>x.id===activeChat),ch=db.cha
 function switchChatOpening(delta){const c=db.chats.find(x=>x.id===activeChat),ch=db.chars.find(x=>x.id===c?.charId),opens=getCharOpenings(ch);if(!c||opens.length<2)return;c.openingIndex=(Math.max(0,Number(c.openingIndex)||0)+delta+opens.length)%opens.length;let m=(c.messages||[]).find(x=>x.isOpening);if(m){m.content=opens[c.openingIndex];m.openingIndex=c.openingIndex}else{c.messages.unshift({role:'assistant',content:opens[c.openingIndex],isOpening:true,openingIndex:c.openingIndex})}save();renderChat();}
 function renderChat(){
  const c=db.chats.find(x=>x.id===activeChat);if(!c){page='chats';render();return}
+ if(offlineOn(c)){renderOfflineChat(c);return}document.body.classList.remove('offline-skin');
  setTop(c.title||'新聊天',c.simulatorId?`同人模拟器 · ${c.simulatorName||'模拟器'}`:`${c.charName||'未选择 CHAR'} · ${c.uuName||'未选择 UU'}`);$('#chatMenuBtn').classList.remove('hidden');
  const msgs=c.messages||[],ch=db.chars.find(x=>x.id===c.charId),opens=getCharOpenings(ch),idx=Math.max(0,Math.min(opens.length-1,Number(c.openingIndex)||0));
  const started=msgs.some(m=>m.role==='user');
@@ -662,39 +757,45 @@ function renderChat(){
  if(genStop&&genChatId===c.id)setSendStop(true);
  const box=$('#messages');box.scrollTop=box.scrollHeight;chatStick=true;box.addEventListener('scroll',()=>{chatStick=box.scrollHeight-box.scrollTop-box.clientHeight<160},{passive:true});const ta=$('#prompt');const fitPrompt=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,150)+'px'};ta.addEventListener('input',()=>{chatDrafts[c.id]=ta.value;fitPrompt()});if(chatDrafts[c.id]){ta.value=chatDrafts[c.id];fitPrompt()}ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)){e.preventDefault();sendMessage()}});
 }
-function messageHTML(m,i){const c=db.chats.find(x=>x.id===activeChat),isLastAssistant=m.role==='assistant'&&i===((c?.messages?.length||0)-1),versions=Array.isArray(m.versions)?m.versions:[],total=versions.length+1,viewIndex=Math.max(0,Math.min(total-1,replyVersionViews[i]??(total-1))),viewed=viewIndex===total-1?{content:m.content,choices:m.choices||[]}:versions[viewIndex],choices=c?.settings?.plotChoicesEnabled&&Array.isArray(viewed.choices)?viewed.choices:[];return `<article class="msg ${m.role==='user'?'user':'assistant'}"><div class="msg-body">${m.thought?`<details class="msg-thought"><summary>已思考</summary><div class="msg-thought-body">${esc(m.thought)}</div></details>`:''}${renderMessageContent(viewed.content)}</div>${m.role==='assistant'&&m.generating&&(m.generatingState!=='choices'||c?.settings?.plotChoicesEnabled)?`<div class="generation-status"><span class="generation-dots"><i></i><i></i><i></i></span>${m.generatingState==='choices'?'正在生成剧情选项…':'正在生成回复…'}</div>`:''}${m.role==='assistant'&&versions.length?`<div class="reply-history"><button class="reply-nav" ${viewIndex===0?'disabled':''} onclick="moveReplyVersion(${i},-1)" aria-label="更早版本">‹</button><span class="reply-count">${viewIndex+1} / ${total}</span><button class="reply-nav" ${viewIndex===total-1?'disabled':''} onclick="moveReplyVersion(${i},1)" aria-label="更新版本">›</button></div>${viewIndex!==total-1?`<button class="reply-use" onclick="restoreReplyVersion(${i},${viewIndex})">采用这一版继续剧情</button>`:''}`:''}${m.role==='assistant'&&choices.length?`<div class="plot-picker"><div class="plot-title">接下来可以这样发展<span style="font-weight:400;color:var(--muted);font-size:11px;margin-left:6px">点选后先填入输入框，改完再发</span></div><div class="plot-options">${choices.map((v,n)=>`<button class="plot-option" onclick="choosePlotOption(${i},${n})">${n+1}. ${esc(v)}</button>`).join('')}</div><button class="plot-refresh" onclick="generatePlotChoices(${i},true)">换一组选项 ↻</button></div>`:''}${m.role==='assistant'&&isLastAssistant&&!m.generating&&c?.settings?.plotChoicesEnabled&&!choices.length&&viewIndex===total-1&&(m.content||'').trim()?`<div class="plot-picker"><button class="plot-refresh" style="margin:0" onclick="generatePlotChoices(${i},true)">生成剧情选项 ✦</button></div>`:''}<div class="msg-actions"><button onclick="editMessage(${i})">编辑</button><button onclick="shareMessage(${i})">分享</button><button onclick="deleteMessage(${i})">删除</button>${m.role==='assistant'?`<button onclick="branchFrom(${i})">从这里分支</button>${isLastAssistant&&!m.isOpening?`<button onclick="regenerateLast()">重回</button>`:''}`:''}</div></article>`}
+function messageHTML(m,i){const c=db.chats.find(x=>x.id===activeChat),isLastAssistant=m.role==='assistant'&&i===((c?.messages?.length||0)-1),versions=Array.isArray(m.versions)?m.versions:[],total=versions.length+1,viewIndex=Math.max(0,Math.min(total-1,replyVersionViews[i]??(total-1))),viewed=viewIndex===total-1?{content:m.content,choices:m.choices||[]}:versions[viewIndex],choices=c?.settings?.plotChoicesEnabled&&Array.isArray(viewed.choices)?viewed.choices:[];return `<article class="msg ${m.role==='user'?'user':'assistant'}"><div class="msg-body">${m.thought?`<details class="msg-thought"><summary>已思考</summary><div class="msg-thought-body">${esc(m.thought)}</div></details>`:''}${renderMessageContent(viewed.content)}</div>${m.role==='assistant'&&m.generating&&(m.generatingState!=='choices'||c?.settings?.plotChoicesEnabled)?`<div class="generation-status"><span class="generation-dots"><i></i><i></i><i></i></span>${m.generatingState==='choices'?'正在生成剧情选项…':'正在生成回复…'}${m.genStart?' '+Math.max(0,Math.floor((Date.now()-m.genStart)/1000))+'s':''}</div>`:''}${m.role==='assistant'&&versions.length?`<div class="reply-history"><button class="reply-nav" ${viewIndex===0?'disabled':''} onclick="moveReplyVersion(${i},-1)" aria-label="更早版本">‹</button><span class="reply-count">${viewIndex+1} / ${total}</span><button class="reply-nav" ${viewIndex===total-1?'disabled':''} onclick="moveReplyVersion(${i},1)" aria-label="更新版本">›</button></div>${viewIndex!==total-1?`<button class="reply-use" onclick="restoreReplyVersion(${i},${viewIndex})">采用这一版继续剧情</button>`:''}`:''}${m.role==='assistant'&&choices.length?`<div class="plot-picker"><div class="plot-title">接下来可以这样发展<span style="font-weight:400;color:var(--muted);font-size:11px;margin-left:6px">点选后先填入输入框，改完再发</span></div><div class="plot-options">${choices.map((v,n)=>`<button class="plot-option" onclick="choosePlotOption(${i},${n})">${n+1}. ${esc(v)}</button>`).join('')}</div><button class="plot-refresh" onclick="generatePlotChoices(${i},true)">换一组选项 ↻</button></div>`:''}${m.role==='assistant'&&isLastAssistant&&!m.generating&&c?.settings?.plotChoicesEnabled&&!choices.length&&viewIndex===total-1&&(m.content||'').trim()?`<div class="plot-picker"><button class="plot-refresh" style="margin:0" onclick="generatePlotChoices(${i},true)">生成剧情选项 ✦</button></div>`:''}<div class="msg-actions"><button onclick="editMessage(${i})">编辑</button><button onclick="shareMessage(${i})">分享</button><button onclick="deleteMessage(${i})">删除</button>${m.role==='assistant'?`<button onclick="branchFrom(${i})">从这里分支</button>${isLastAssistant&&!m.isOpening?`<button onclick="regenerateLast()">重回</button>`:''}`:''}</div></article>`}
 function moveReplyVersion(messageIndex,delta){const c=db.chats.find(x=>x.id===activeChat),m=c?.messages?.[messageIndex];if(!m)return;const total=(m.versions?.length||0)+1,current=replyVersionViews[messageIndex]??(total-1);replyVersionViews[messageIndex]=Math.max(0,Math.min(total-1,current+delta));refreshMessages();}
 
 
-function refreshMessages(){const box=$('#messages');if(!box)return;const c=db.chats.find(x=>x.id===activeChat);const keepTop=box.scrollTop,stick=chatStick;box.innerHTML=c.messages.map(messageHTML).join('');box.scrollTop=stick?box.scrollHeight:keepTop;if(c.messages.some(m=>m.role==='user'))document.querySelector('.chat-opening-switch')?.remove()}
+function refreshMessages(){{const c0=db.chats.find(x=>x.id===activeChat);if(c0&&$('#offlineMsgs')){refreshOfflineMessages(c0);return}}const box=$('#messages');if(!box)return;const c=db.chats.find(x=>x.id===activeChat);const keepTop=box.scrollTop,stick=chatStick;box.innerHTML=c.messages.map(messageHTML).join('');box.scrollTop=stick?box.scrollHeight:keepTop;if(c.messages.some(m=>m.role==='user'))document.querySelector('.chat-opening-switch')?.remove()}
 function systemPrompt(c){const ch=db.chars.find(x=>x.id===c.charId),uu=db.uus.find(x=>x.id===c.uuId),sim=(db.simulators||[]).find(x=>x.id===c.simulatorId)||c.simulatorSnapshot,localIds=c.settings?.worldBookIds||[];const books=(db.worldBooks||[]).filter(w=>w.enabled!==false&&((w.sourceCharId&&w.sourceCharId===c.charId)||(w.scope==='global'||localIds.includes(w.id)))).map(w=>`【世界书：${w.name}｜${w.sourceCharId?'角色':(w.scope==='global'?'全局':'局部')}】\n${w.keys&&w.keys.length?'触发关键词：'+w.keys.join('、')+'\n':''}${w.content}`).join('\n\n');return [c.settings?.system,sim?`【同人模拟器：${sim.name}】\n${sim.description||''}\n【核心运行规则】\n${sim.rules||''}\n【世界观 / 时间线】\n${sim.world||''}\n【角色资料】\n${sim.roles||''}\n【属性 / 机制 / 状态记录】\n${sim.mechanics||''}\n【启动与前置流程】正式进入剧情前，必须先检查本模拟器文档中的全部前置条件与开局流程。若文档要求创建玩家角色、选择身份/阵营/职业/出身、填写姓名、分配属性、选择初始装备或完成其他设定，必须按文档规定顺序逐项引导用户完成；每次只询问当前步骤，给出文档允许的选项并等待用户回答，不得替用户擅自选择。必填项未完成前不得跳过或开始正文。完成全部前置条件后，先汇总用户选择与初始状态，再从文档规定的起点开始模拟。文档没有要求的前置步骤不得自行编造。剧情中持续维护状态与时间线；提供行动选项时不得替玩家做决定。`:'',ch?`【CHAR 人设：${ch.name}】\n${ch.content}`:'',uu?`【UU 人设：${uu.name}】\n${uu.content}`:'',books,`请根据以上设定进行沉浸式角色扮演，保持人物性格、世界观与剧情连续性。`+(c.settings?.speakForUser?'允许适度描写 UU 的动作、神态与简短台词来推进剧情，但不要替 UU 做出重大决定。':'严禁替 UU 发言：不得编写 UU 的台词、行动、心理活动或决定；回复必须在轮到 UU 行动、回应的地方停下。')+((c.settings?.minWords||c.settings?.maxWords)?`回复正文字数控制在${c.settings.minWords?'至少 '+c.settings.minWords+' 字':''}${c.settings.minWords&&c.settings.maxWords?'、':''}${c.settings.maxWords?'不超过 '+c.settings.maxWords+' 字':''}。`:'')].filter(Boolean).join('\n\n')}
 let genStop=null,genChatId='';
 const chatDrafts={};let chatStick=true;
 function stopGeneration(){if(genStop){genStop();toast('已暂停生成')}}
-function setSendStop(on){const b=$('#sendBtn');if(!b)return;b.disabled=false;if(on){b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';b.title='暂停生成';b.setAttribute('aria-label','暂停生成');b.onclick=stopGeneration}else{b.textContent='↑';b.title='发送';b.setAttribute('aria-label','发送');b.onclick=()=>sendMessage()}}
+function setSendStop(on){const b=$('#sendBtn');if(!b)return;const off=b.classList.contains('offline-input-send');b.disabled=false;
+ if(on){b.innerHTML=off?oi('stop',16):'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>';b.title='暂停生成';b.setAttribute('aria-label','暂停生成');b.onclick=stopGeneration;if(off)b.dataset.generating='1'}
+ else{if(off){b.innerHTML=oi('send',16);delete b.dataset.generating;b.title='发送消息'}else{b.textContent='↑';b.title='发送'}b.setAttribute('aria-label','发送');b.onclick=()=>sendMessage()}
+ if(off){syncOffSend();syncOffPen();if(on)b.disabled=false}}
 async function sendMessage(reuseUserIndex=null, preservedVersions=[]){
  if(genStop)return;
  const ta=$('#prompt'),typed=ta?.value.trim(),c=db.chats.find(x=>x.id===activeChat);if(!c)return;const text=reuseUserIndex===null?typed:(c.messages[reuseUserIndex]?.content||'');if(!text)return;
  if(!db.api.url||!db.api.model){toast('请先在 API 设置中填写接口地址和模型');showPage('api');return}
  chatStick=true;if(reuseUserIndex===null)chatDrafts[c.id]='';
- if(reuseUserIndex===null)c.messages.push({role:'user',content:text,ts:Date.now()});else c.messages.splice(reuseUserIndex+1);c.updated=Date.now();if(ta){ta.value='';ta.style.height='38px'}save();refreshMessages();
- const assistant={role:'assistant',ts:Date.now(),name:c.charName||'CHAR',content:'',versions:Array.isArray(preservedVersions)?preservedVersions:[],generating:true,generatingState:'reply'};c.messages.push(assistant);refreshMessages();setSendStop(true,c.id);
+ if(reuseUserIndex===null)c.messages.push({role:'user',content:text,ts:Date.now()});else c.messages.splice(reuseUserIndex+1);c.updated=Date.now();if(ta){ta.value='';ta.style.height=ta.closest('.offline-input-field')?'auto':'38px'}save();refreshMessages();
+ const assistant={role:'assistant',ts:Date.now(),name:c.charName||'CHAR',content:'',versions:Array.isArray(preservedVersions)?preservedVersions:[],generating:true,generatingState:'reply'};c.messages.push(assistant);refreshMessages();setSendStop(true,c.id);assistant.genStart=Date.now();const _tick=setInterval(()=>{if(!genStop){clearInterval(_tick);return}if(!assistant.content)refreshMessages()},1000);
  const ctl=new AbortController();let userStopped=false;genStop=()=>{userStopped=true;ctl.abort()};genChatId=c.id;
  try{
   const limit=Number(c.settings.context)||Number(db.api.context)||24,maxTokens=Number(c.settings.max_tokens)||Number(db.api.max_tokens)||2048;
   const history=c.messages.slice(0,-1).slice(-limit).map(m=>({role:m.role,content:plainContent(m.content)}));
   const url=db.api.url.replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions';
-  let continuation=0,finishReason='',needMore=false,fenceTries=0;
+  let continuation=0,finishReason='',needMore=false,fenceTries=0;const wantStream=!!db.api.stream;
   do{
    const messages=[{role:'system',content:systemPrompt(c)},...history];
     if(continuation>0&&assistant.content){messages.push({role:'assistant',content:assistant.content});const openFence=((assistant.content.match(/```/g)||[]).length%2)===1;messages.push({role:'user',content:'请紧接上一段最后一句继续写，绝对不要重复前文，不要概括或总结；保持原有格式、文风和剧情'+(openFence?'；上文有一个代码块或状态栏还没有闭合，请先把它写完并用 ``` 收尾':'')+'，继续到当前回复（包括末尾的状态栏等固定板块）自然完整结束。'})}
-   const response=await fetch(url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+db.api.key},body:JSON.stringify({model:db.api.model,messages,temperature:c.settings.temperature??Number(db.api.temperature??0.8),max_tokens:maxTokens,stream:true})});
+   const response=await fetch(url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+db.api.key},body:JSON.stringify({model:db.api.model,messages,temperature:c.settings.temperature??Number(db.api.temperature??0.8),max_tokens:maxTokens,stream:wantStream})});
    if(!response.ok){let detail=await response.text();throw Error(`HTTP ${response.status}: ${detail.slice(0,350)}`)}
+   let buffer='';finishReason='';let sawDone=false,streamErr=null,usageFull=false,lastUI=0;
+   if(!wantStream){const j=await response.json();const choice=j.choices?.[0];const piece=plainContent(choice?.message?.content??choice?.text??choice?.delta?.content??'');const reasoning=choice?.message?.reasoning_content??choice?.message?.reasoning??'';if(reasoning)assistant.thought=(assistant.thought||'')+plainContent(reasoning);if(piece)assistant.content+=piece;finishReason=choice?.finish_reason||'';sawDone=true;if(j.usage?.completion_tokens>=maxTokens*0.97)usageFull=true;refreshMessages()}
+   else{
    if(!response.body)throw Error('当前浏览器不支持流式响应');
-   const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='';finishReason='';let sawDone=false,streamErr=null,usageFull=false,lastUI=0;
+   const reader=response.body.getReader(),decoder=new TextDecoder();
    const consumeLine=line=>{line=line.trim();if(!line.startsWith('data:'))return;const data=line.slice(5).trim();if(data==='[DONE]'){sawDone=true;return}if(!data)return;try{const j=JSON.parse(data),choice=j.choices?.[0];const delta=choice?.delta?.content??choice?.message?.content??'';const reasoning=choice?.delta?.reasoning_content??choice?.delta?.reasoning??choice?.message?.reasoning_content??'';if(reasoning)assistant.thought=(assistant.thought||'')+plainContent(reasoning);const piece=plainContent(delta);if(piece)assistant.content+=piece;if(choice?.finish_reason)finishReason=choice.finish_reason;if(j.usage?.completion_tokens>=maxTokens*0.97)usageFull=true}catch{}};
     try{while(true){const {value,done}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const lines=buffer.split(/\r?\n/);buffer=lines.pop()||'';for(const line of lines)consumeLine(line);const now=Date.now();if(now-lastUI>90){lastUI=now;refreshMessages()}}}catch(err){streamErr=err}refreshMessages()
-   buffer+=decoder.decode();if(buffer.trim())consumeLine(buffer);
+   buffer+=decoder.decode();if(buffer.trim())consumeLine(buffer);}
     continuation++;
     if(streamErr&&!assistant.content)throw streamErr;
     const fenceOpen=((assistant.content.match(/```/g)||[]).length%2)===1;
@@ -705,7 +806,7 @@ async function sendMessage(reuseUserIndex=null, preservedVersions=[]){
   if(c.settings?.plotChoicesEnabled&&!userStopped){assistant.generatingState='choices';refreshMessages();try{assistant.choices=await requestPlotChoices(c);save();refreshMessages()}catch(choiceErr){assistant.choices=[];save();refreshMessages();toast('剧情选项暂时生成失败：'+choiceErr.message+'，可点击重试') }}
   if(needMore&&assistant.content)assistant.content+='\n\n（回复被截断，已自动续写多次仍未完整结束。请提高本窗口或全局 Max Tokens 后点击重回。）';
  }catch(e){if(userStopped){if(!assistant.content)assistant.content='（已暂停生成）'}else{assistant.content=assistant.content?assistant.content+'\n\n[请求/续写失败] '+e.message:'请求失败：'+e.message;toast('API 请求失败，请检查设置')}}
- finally{genStop=null;genChatId='';assistant.generating=false;delete assistant.generatingState;c.updated=Date.now();save();refreshMessages();setSendStop(false);renderSidebar()}
+ finally{genStop=null;genChatId='';assistant.generating=false;delete assistant.generatingState;delete assistant.genStart;c.updated=Date.now();save();refreshMessages();setSendStop(false);renderSidebar()}
 }
 function extractPlotChoices(raw){
  raw=String(plainContent(raw)||'').replace(/```(?:json|text|markdown)?/gi,'').replace(/```/g,'').trim();
@@ -774,7 +875,7 @@ function saveMessageEdit(i){const c=db.chats.find(x=>x.id===activeChat);c.messag
 function deleteMessage(i){if(!confirm('删除这条消息？'))return;const c=db.chats.find(x=>x.id===activeChat);c.messages.splice(i,1);save();refreshMessages()}
 function branchFrom(i){const old=db.chats.find(x=>x.id===activeChat),copy=JSON.parse(JSON.stringify(old));copy.id=uid();copy.title=(old.title||'聊天')+' · 分支';copy.messages=copy.messages.slice(0,i+1);copy.pinned=false;copy.updated=Date.now();db.chats.unshift(copy);activeChat=copy.id;save();render();toast('已创建剧情分支')}
 function chatMenu(){const c=db.chats.find(x=>x.id===activeChat);if(c)quickChatMenu(c.id)}
-function quickChatMenu(id){const c=db.chats.find(x=>x.id===id);if(!c)return;modal(`<div class="modal-head"><h2>聊天管理</h2><button class="icon-btn" onclick="closeModal()">×</button></div><div class="form"><button class="btn" onclick="renameChat('${id}')">重命名</button><button class="btn" onclick="togglePin('${id}')">${c.pinned?'取消置顶':'置顶窗口'}</button><button class="btn" onclick="chatSetup('${id}')">更换人设</button><button class="btn" onclick="toggleViewMode('${id}');closeModal()">切换视角：${c.settings?.viewMode==='same'?'UU 和 CHAR 分别一边':'UU 和 CHAR 在一边'}</button><button class="btn" onclick="chatSettings('${id}')">本窗口设置</button><button class="btn" onclick="togglePlotChoices('${id}')">剧情选择器：${c.settings?.plotChoicesEnabled?'已开启':'已关闭'}（点击切换）</button><button class="btn" onclick="summarize('${id}')">生成剧情总结</button><button class="btn danger" onclick="removeChat('${id}')">删除窗口</button></div>`)}
+function quickChatMenu(id){const c=db.chats.find(x=>x.id===id);if(!c)return;modal(`<div class="modal-head"><h2>聊天管理</h2><button class="icon-btn" onclick="closeModal()">×</button></div><div class="form"><button class="btn" onclick="renameChat('${id}')">重命名</button><button class="btn" onclick="togglePin('${id}')">${c.pinned?'取消置顶':'置顶窗口'}</button><button class="btn" onclick="chatSetup('${id}')">更换人设</button><button class="btn" onclick="toggleViewMode('${id}');closeModal()">切换视角：${c.settings?.viewMode==='same'?'UU 和 CHAR 分别一边':'UU 和 CHAR 在一边'}</button><button class="btn" onclick="chatSettings('${id}')">本窗口设置</button><button class="btn" onclick="togglePlotChoices('${id}')">剧情选择器：${c.settings?.plotChoicesEnabled?'已开启':'已关闭'}（点击切换）</button><button class="btn" onclick="toggleOfflineSkin('${id}')">界面样式：${offlineOn(c)?'线下美化':'默认'}（点击切换）</button><button class="btn" onclick="summarize('${id}')">生成剧情总结</button><button class="btn danger" onclick="removeChat('${id}')">删除窗口</button></div>`)}
 function togglePlotChoices(id){const c=db.chats.find(x=>x.id===id);if(!c)return;c.settings=c.settings||{};c.settings.plotChoicesEnabled=!c.settings.plotChoicesEnabled;save();closeModal();if(activeChat===id)renderChat();toast(c.settings.plotChoicesEnabled?'剧情选择器已开启：每轮回复后生成四个走向':'剧情选择器已关闭：不再生成剧情走向')}
 function renameChat(id){const c=db.chats.find(x=>x.id===id);const v=prompt('新的聊天名称',c.title);if(v!==null&&v.trim()){c.title=v.trim();save();closeModal();render()}}
 function togglePin(id){const c=db.chats.find(x=>x.id===id);c.pinned=!c.pinned;save();closeModal();render()}
@@ -854,8 +955,8 @@ function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;do
 function appendCommand(id){const x=db.commands.find(v=>v.id===id),c=db.chats.find(v=>v.id===activeChat);if(!x){return}if(!c){toast('请先打开一个聊天窗口');return}c.settings=c.settings||{};c.settings.system=[c.settings.system,x.content].filter(Boolean).join('\n\n');save();toast('已加入当前窗口的额外 System Prompt')}
 function deleteCommand(id){if(!confirm('确定删除这条指令存档？'))return;db.commands=(db.commands||[]).filter(v=>v.id!==id);save();renderCommands()}
 
-function renderApi(){setTop('API 设置','OpenAI 兼容接口 · 配置仅保存在本地');$('#chatMenuBtn').classList.add('hidden');$('#view').innerHTML=`<div class="page">${settingsBack()}<div class="page-head"><div><h1>API 设置</h1><div class="desc">支持 OpenAI 兼容格式的第三方服务，可保存多套 API 预设并快速切换。拉取模型只读取模型列表，不会保存配置或预设。</div></div></div><div class="section"><h3>API 预设</h3><div class="field"><label>选择已保存的配置</label><div style="display:flex;gap:8px"><select id="apiPresetSelect" style="flex:1;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px"><option value="">当前临时配置</option>${(db.apiPresets||[]).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="btn" onclick="applyApiPreset()">切换</button><button class="btn danger" onclick="deleteApiPreset()">删除</button></div></div><div class="toolbar"><input class="search" id="apiPresetName" placeholder="输入预设名称，例如 DeepSeek 主力"><button class="btn primary" onclick="saveApiPreset()">保存为预设</button></div></div><div class="section"><h3>连接信息</h3><div class="form"><div class="field"><label>API URL（基础地址或完整 chat/completions 地址）</label><input id="apiUrl" placeholder="https://api.example.com/v1" value="${esc(db.api.url)}"></div><div class="field"><label>API Key</label><input id="apiKey" type="password" autocomplete="off" placeholder="sk-…" value="${esc(db.api.key)}"></div><div class="field"><label>模型名称</label><div style="display:flex;gap:8px"><input id="apiModel" style="flex:1" placeholder="例如 gpt-4o / deepseek-chat" value="${esc(db.api.model)}"><button class="btn" onclick="fetchModels()">拉取模型</button></div></div><div class="field"><label>Temperature</label><input id="apiTemp" type="number" min="0" max="2" step=".1" value="${db.api.temperature??.8}"></div><div class="row"><div class="field"><label>Max Tokens</label><input id="apiMax" type="number" min="1" value="${db.api.max_tokens||2048}"></div><div class="field"><label>默认上下文消息数</label><input id="apiContext" type="number" min="1" max="200" value="${db.api.context||24}"></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="saveApi()">保存配置</button><button class="btn" onclick="testApi()">测试连接</button></div></div></div><div class="section"><h3>说明</h3><p class="desc" style="line-height:1.8">接口地址会自动补上 /chat/completions。浏览器跨域（CORS）限制由 API 服务商决定。API Key 与预设均保存在本地，请勿在公共设备保存密钥。</p></div></div>`}
-function readApiForm(){return {url:$('#apiUrl').value.trim(),key:$('#apiKey').value.trim(),model:$('#apiModel').value.trim(),temperature:Number($('#apiTemp').value),max_tokens:Number($('#apiMax').value),context:Number($('#apiContext').value)}}
+function renderApi(){setTop('API 设置','OpenAI 兼容接口 · 配置仅保存在本地');$('#chatMenuBtn').classList.add('hidden');$('#view').innerHTML=`<div class="page">${settingsBack()}<div class="page-head"><div><h1>API 设置</h1><div class="desc">支持 OpenAI 兼容格式的第三方服务，可保存多套 API 预设并快速切换。拉取模型只读取模型列表，不会保存配置或预设。</div></div></div><div class="section"><h3>API 预设</h3><div class="field"><label>选择已保存的配置</label><div style="display:flex;gap:8px"><select id="apiPresetSelect" style="flex:1;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:10px"><option value="">当前临时配置</option>${(db.apiPresets||[]).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}</select><button class="btn" onclick="applyApiPreset()">切换</button><button class="btn danger" onclick="deleteApiPreset()">删除</button></div></div><div class="toolbar"><input class="search" id="apiPresetName" placeholder="输入预设名称，例如 DeepSeek 主力"><button class="btn primary" onclick="saveApiPreset()">保存为预设</button></div></div><div class="section"><h3>连接信息</h3><div class="form"><div class="field"><label>API URL（基础地址或完整 chat/completions 地址）</label><input id="apiUrl" placeholder="https://api.example.com/v1" value="${esc(db.api.url)}"></div><div class="field"><label>API Key</label><input id="apiKey" type="password" autocomplete="off" placeholder="sk-…" value="${esc(db.api.key)}"></div><div class="field"><label>模型名称</label><div style="display:flex;gap:8px"><input id="apiModel" style="flex:1" placeholder="例如 gpt-4o / deepseek-chat" value="${esc(db.api.model)}"><button class="btn" onclick="fetchModels()">拉取模型</button></div></div><div class="field"><label>Temperature</label><input id="apiTemp" type="number" min="0" max="2" step=".1" value="${db.api.temperature??.8}"></div><div class="row"><div class="field"><label>Max Tokens</label><input id="apiMax" type="number" min="1" value="${db.api.max_tokens||2048}"></div><div class="field"><label>默认上下文消息数</label><input id="apiContext" type="number" min="1" max="200" value="${db.api.context||24}"></div></div><div class="field"><label>回复显示方式</label><select id="apiStream" style="border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:10px"><option value="0" ${db.api.stream?'':'selected'}>一次性显示（等整段生成完再出现，默认）</option><option value="1" ${db.api.stream?'selected':''}>流式（逐字逐段出现）</option></select><div class="desc">一次性显示时，生成中只显示「正在生成回复… 已用时」，完成后整段出现；若接口不支持非流式，再切回流式。</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="saveApi()">保存配置</button><button class="btn" onclick="testApi()">测试连接</button></div></div></div><div class="section"><h3>说明</h3><p class="desc" style="line-height:1.8">接口地址会自动补上 /chat/completions。浏览器跨域（CORS）限制由 API 服务商决定。API Key 与预设均保存在本地，请勿在公共设备保存密钥。</p></div></div>`}
+function readApiForm(){return {url:$('#apiUrl').value.trim(),key:$('#apiKey').value.trim(),model:$('#apiModel').value.trim(),temperature:Number($('#apiTemp').value),max_tokens:Number($('#apiMax').value),context:Number($('#apiContext').value),stream:$('#apiStream')?$('#apiStream').value==='1':!!db.api.stream}}
 function saveApiPreset(){const name=$('#apiPresetName').value.trim();if(!name){toast('先填写预设名称');return}const data=readApiForm();if(!data.url||!data.model){toast('至少填写 API URL 和模型');return}if(!db.apiPresets)db.apiPresets=[];db.apiPresets.unshift({id:uid(),name,data});db.api=data;save();renderApi();toast('API 预设已保存')}
 function applyApiPreset(){const id=$('#apiPresetSelect').value;if(!id){toast('请选择一个预设');return}const p=(db.apiPresets||[]).find(x=>x.id===id);if(!p)return;db.api={...p.data};save();renderApi();toast('已切换到 '+p.name)}
 function deleteApiPreset(){const id=$('#apiPresetSelect').value;if(!id){toast('请先选择要删除的预设');return}if(!confirm('确定删除这套 API 预设吗？'))return;db.apiPresets=db.apiPresets.filter(x=>x.id!==id);save();renderApi();toast('预设已删除')}
@@ -872,8 +973,16 @@ function noticeAccepted(){try{return localStorage.getItem(NOTICE_KEY)==='1'}catc
 function showUserNotice(review){const body=USER_NOTICE_SECTIONS.map(s=>`<div style="margin-bottom:14px"><h3 style="margin:0 0 5px;font-size:14px">${esc(s.title)}</h3><p style="margin:0;white-space:pre-wrap;font-size:12.5px;line-height:1.8;color:var(--muted)">${esc(s.body)}</p></div>`).join('');
  $('#modalRoot').innerHTML=`<div class="modal-back" style="z-index:400"><div class="modal" style="display:flex;flex-direction:column;max-height:88dvh"><div class="modal-head"><h2>用户须知</h2>${review===true?'<button class="icon-btn" onclick="closeModal()">×</button>':''}</div><div style="overflow:auto;flex:1"><p style="margin:0 0 14px;font-size:13px;line-height:1.8;font-weight:600">${esc(USER_NOTICE_INTRO)}</p>${body}</div><div class="modal-actions" style="flex-direction:column;align-items:stretch"><button class="btn primary" onclick="acceptNotice(${review===true})">${review===true?'我已阅读':'我已阅读并同意'}</button>${review===true?'':'<div class="desc" style="text-align:center">点击后将不再显示，之后可在 设置 → 用户须知 再次查看</div>'}</div></div></div>`}
 function acceptNotice(review){try{localStorage.setItem(NOTICE_KEY,'1')}catch{}closeModal()}
-const CURRENT_VERSION='v6.6';
+const CURRENT_VERSION='v6.8';
 const CHANGELOG=[
+ {date:'2026-12-15',version:'v6.8',items:[
+  {type:'调整',text:'回复改为「一次性显示」：生成中只显示「正在生成回复… 已用时」，完成后整段一起出现，不再一段一段、一行一行往外冒；API 设置里可切回流式'}
+ ]},
+ {date:'2026-12-15',version:'v6.7',items:[
+  {type:'新增',text:'线下美化：设置里新增「线下美化」，可导入小手机的线下自定义 CSS（.css / .txt / .json / .docx），聊天页按 Petrichor 线下页的同一套类名、结构和状态钩子显示（顶栏、消息卡片、操作栏、剧情分支、底部输入栏、多选），CSS 无需修改；支持多个方案切换、字体、壁纸、CHAR / UU 头像'},
+  {type:'新增',text:'聊天管理里可给单个聊天切换「线下美化 / 默认」样式；线下样式下新增续写、收藏、多选（批量复制 / 删除）'},
+  {type:'优化',text:'Markdown 渲染大幅加强：标题、有序 / 无序 / 嵌套 / 任务列表、表格、分割线、引用、行内代码、删除线、高亮、链接与图片、代码块语言标签；支持安全的 HTML（状态栏卡片、details、表格等，自动过滤脚本和危险样式）；生成中未闭合的代码块和思考标签也能实时显示；渲染结果带缓存，长聊天更流畅'}
+ ]},
  {date:'2026-12-15',version:'v6.6',items:[
   {type:'优化',text:'全站点击不再慢半拍：本地保存改为延迟合并写入（切后台 / 关页面时立即补写），侧栏分组与各区块的收起展开不再整块重绘，减少无谓的页面检测，并取消点击延迟'},
   {type:'新增',text:'新建聊天 / 更换人设：CHAR、UU 选择改为带搜索框的列表，输入关键词即可筛选，当前选中项会自动滚动到可见位置'}
@@ -1102,7 +1211,7 @@ function shareMessage(i){const c=db.chats.find(x=>x.id===activeChat),m=c?.messag
  imgState={kind:'share',names,chatId:c.id,extra:c.settings?.maskExtra||'',mask:mk,text,meta:{speaker:m.role==='assistant'?(c.charName||'CHAR'):(c.uuName||'我'),title:c.title,ts:m.ts||c.updated}};imgOpen()}
 
 function settingsBack(){return '<div style="margin-bottom:12px"><button class="btn small" onclick="showPage(\'settings\')">‹ 设置</button></div>'}
-function renderSettingsHub(){setTop('设置','');$('#chatMenuBtn').classList.add('hidden');const items=[['api','API 设置','接口地址、密钥、模型与预设'],['verify','酒馆卡验证','下载验证卡，确认酒馆导出的卡能被完整读取'],['usage','使用记录','游玩次数、楼层、时间与频率'],['theme','主题颜色','界面强调色与背景色'],['data','数据导入与导出','备份、恢复、GitHub 云端备份'],['notice','用户须知','免责声明与使用说明'],['changelog','更新日志','每次更新的内容，可查看往期']];
+function renderSettingsHub(){setTop('设置','');$('#chatMenuBtn').classList.add('hidden');const items=[['api','API 设置','接口地址、密钥、模型与预设'],['verify','酒馆卡验证','下载验证卡，确认酒馆导出的卡能被完整读取'],['usage','使用记录','游玩次数、楼层、时间与频率'],['theme','主题颜色','界面强调色与背景色'],['offline','线下美化','导入小手机的线下聊天 CSS，用同一套样式显示聊天'],['data','数据导入与导出','备份、恢复、GitHub 云端备份'],['notice','用户须知','免责声明与使用说明'],['changelog','更新日志','每次更新的内容，可查看往期']];
  $('#view').innerHTML=`<div class="page"><div class="page-head"><div><h1>设置</h1><div class="desc">选择要进入的板块。</div></div></div><div class="grid">${items.map(([id,t,d])=>`<article class="card" style="cursor:pointer;min-height:96px" onclick="${id==='notice'?'showUserNotice(true)':`showPage('${id}')`}"><h3>${t}</h3><p>${d}</p></article>`).join('')}</div></div>`}
 function renderDataPage(){setTop('数据导入与导出','备份、恢复与云端备份');$('#chatMenuBtn').classList.add('hidden');const gh=db.github||{};$('#view').innerHTML=`<div class="page">${settingsBack()}<div class="page-head"><div><h1>数据导入与导出</h1><div class="desc">管理本地备份与 GitHub 云端备份。</div></div></div><div class="section"><h3>完整备份</h3><p class="desc">包含 CHAR、UU、同人模拟器、开头剧情、聊天记录、世界书、指令存档、剧情总结及 API 配置。</p><div class="toolbar"><button class="btn primary" onclick="exportData()">导出全部数据 JSON</button><button class="btn" onclick="importData()">导入备份 JSON</button></div></div><div class="section"><h3>GitHub 备份</h3><p class="desc">将完整数据备份为 JSON 文件上传到你自己的 GitHub 仓库。建议创建仅用于此应用的 Fine-grained Token，并授予目标仓库 Contents 读写权限。</p><div class="form"><div class="row"><div class="field"><label>GitHub 用户名 / Owner</label><input id="ghOwner" value="${esc(gh.owner||'')}" placeholder="例如 octocat"></div><div class="field"><label>仓库名称</label><input id="ghRepo" value="${esc(gh.repo||'')}" placeholder="例如 story-backup"></div></div><div class="row"><div class="field"><label>分支</label><input id="ghBranch" value="${esc(gh.branch||'main')}" placeholder="main"></div><div class="field"><label>备份目录</label><input id="ghPath" value="${esc(gh.path||'story-backups')}" placeholder="story-backups"></div></div><div class="field"><label>Personal Access Token</label><input id="ghToken" type="password" autocomplete="off" value="${esc(gh.token||'')}" placeholder="github_pat_…"></div><div class="toolbar"><button class="btn primary" onclick="saveGithubSettings()">保存 GitHub 配置</button><button class="btn" onclick="githubBackup()">立即备份到 GitHub</button></div><p class="desc">Token 仅保存在当前设备浏览器中。不要在公共设备使用；更换设备后需重新填写。每次备份会生成独立日期文件，不覆盖其他日期。</p></div></div><div class="section"><h3>本地数据</h3><p class="desc">数据保存在当前浏览器的 localStorage 中。清理网站数据、卸载浏览器或更换设备可能导致数据丢失。</p><button class="btn danger" onclick="clearData()">清空全部数据</button></div></div>`}
 function dayKey(t){const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -1127,6 +1236,340 @@ function enhanceLongTextareas(root=document){root.querySelectorAll('textarea:not
 function openLongtext(source){const overlay=document.createElement('div');overlay.className='longtext-overlay';overlay.innerHTML=`<div class="longtext-overlay-head"><span>放大编辑</span><button type="button" class="icon-btn" aria-label="关闭">×</button></div><textarea spellcheck="false"></textarea><div class="longtext-overlay-actions"><button type="button" class="btn">取消</button><button type="button" class="btn primary">完成</button></div>`;const editor=overlay.querySelector('textarea');editor.value=source.value;const close=()=>overlay.remove();overlay.querySelector('.icon-btn').onclick=close;overlay.querySelector('.btn').onclick=close;overlay.querySelector('.btn.primary').onclick=()=>{source.value=editor.value;source.dispatchEvent(new Event('input',{bubbles:true}));source.dispatchEvent(new Event('change',{bubbles:true}));close()};document.body.appendChild(overlay);setTimeout(()=>{editor.setSelectionRange(0,0);editor.scrollTop=0;editor.focus({preventScroll:true});editor.scrollTop=0},30)}
 let _ltRaf=0;const longtextObserver=new MutationObserver(muts=>{if(_ltRaf)return;if(!muts.some(m=>[...m.addedNodes].some(n=>n.nodeType===1&&(n.tagName==='TEXTAREA'||n.querySelector?.('textarea')))))return;_ltRaf=requestAnimationFrame(()=>{_ltRaf=0;enhanceLongTextareas(document)})});
 window.addEventListener('DOMContentLoaded',()=>{enhanceLongTextareas(document);longtextObserver.observe(document.body,{childList:true,subtree:true})});
+/* ===== Markdown / 富文本渲染（v6.7） ===== */
+const MD_SAFE_TAGS=new Set('a abbr b blockquote br center code dd del details div dl dt em font h1 h2 h3 h4 h5 h6 hr i img ins kbd li mark ol p pre q rp rt ruby s samp small span strong sub summary sup table tbody td tfoot th thead tr u ul'.split(' '));
+const MD_DROP_TAGS=new Set('script style iframe object embed link meta form input button textarea select option base title svg math audio video source canvas frame frameset noscript template'.split(' '));
+const MD_CSS_PROPS=new Set('color background background-color background-image background-size background-position background-repeat border border-top border-right border-bottom border-left border-color border-style border-width border-radius padding padding-top padding-right padding-bottom padding-left margin margin-top margin-right margin-bottom margin-left font font-size font-weight font-style font-family text-align text-decoration text-indent text-shadow text-transform line-height letter-spacing word-spacing display flex flex-direction flex-wrap flex-grow flex-shrink flex-basis align-items align-self justify-content gap row-gap column-gap grid-template-columns grid-template-rows width max-width min-width height max-height min-height opacity box-shadow overflow overflow-x overflow-y white-space word-break overflow-wrap vertical-align list-style list-style-type border-collapse border-spacing table-layout object-fit aspect-ratio'.split(' '));
+function mdSafeUrl(u,img){u=String(u||'').trim();if(/^https?:\/\//i.test(u))return u;if(!img&&/^(mailto:|#)/i.test(u))return u;if(img&&/^data:image\/(?:png|jpe?g|gif|webp|avif);base64,/i.test(u))return u;return ''}
+function mdSafeStyle(st){const out=[];String(st||'').split(';').forEach(d=>{const i=d.indexOf(':');if(i<1)return;const p=d.slice(0,i).trim().toLowerCase(),v=d.slice(i+1).trim();if(!MD_CSS_PROPS.has(p)||!v)return;if(/expression|javascript:|@import|behavior|<|>/i.test(v))return;if(/url\s*\(/i.test(v)){if(!/^background(?:-image)?$/.test(p))return;const ok=[...v.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi)].every(m=>mdSafeUrl(m[2],true));if(!ok)return}out.push(p+':'+v)});return out.join(';')}
+function sanitizeHtml(html){const t=document.createElement('template');t.innerHTML=String(html);
+ const walk=node=>{[...node.childNodes].forEach(ch=>{
+  if(ch.nodeType===8){ch.remove();return}
+  if(ch.nodeType!==1)return;
+  const tag=ch.tagName.toLowerCase();
+  if(MD_DROP_TAGS.has(tag)){ch.remove();return}
+  walk(ch);
+  if(!MD_SAFE_TAGS.has(tag)){ch.replaceWith(...ch.childNodes);return}
+  [...ch.attributes].forEach(a=>{const n=a.name.toLowerCase(),v=a.value;let keep=false;
+   if(n==='style'){const sv=mdSafeStyle(v);if(sv){ch.setAttribute('style',sv);keep=true}}
+   else if(n==='href'&&tag==='a'){const u=mdSafeUrl(v,false);if(u){ch.setAttribute('href',u);keep=true}}
+   else if(n==='src'&&tag==='img'){const u=mdSafeUrl(v,true);if(u){ch.setAttribute('src',u);keep=true}}
+   else if(n==='class'&&/^msg-(?:code|img|task)$/.test(v))keep=true;
+   else if(n==='alt'||n==='title'||n==='align'||n==='valign'||n==='open'||n==='color')keep=true;
+   else if(['width','height','size','colspan','rowspan'].includes(n)&&/^\d{1,4}%?$/.test(v))keep=true;
+   if(!keep)ch.removeAttribute(a.name)});
+  if(tag==='a'){if(!ch.getAttribute('href')){ch.replaceWith(...ch.childNodes);return}ch.setAttribute('target','_blank');ch.setAttribute('rel','noopener noreferrer')}
+  else if(tag==='img'){if(!ch.getAttribute('src')){ch.remove();return}ch.setAttribute('loading','lazy');ch.setAttribute('referrerpolicy','no-referrer');ch.classList.add('msg-img')}
+ })};
+ walk(t.content);return t.innerHTML}
+function mdEmph(t){return t
+ .replace(/\*\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*\*/g,'<strong><em>$1</em></strong>')
+ .replace(/\*\*([^\s*](?:[^\n]*?[^\s*])?)\*\*/g,'<strong>$1</strong>')
+ .replace(/(^|[^\w])__([^\s_](?:[^_\n]*?[^\s_])?)__(?!\w)/g,'$1<strong>$2</strong>')
+ .replace(/(^|[^*])\*([^\s*](?:[^*\n]*?[^\s*])?)\*(?!\*)/g,'$1<em>$2</em>')
+ .replace(/~~([^\s~](?:[^~\n]*?[^\s~])?)~~/g,'<del>$1</del>')
+ .replace(/==([^\s=](?:[^=\n]*?[^\s=])?)==/g,'<mark>$1</mark>')}
+function inlineFormat(src){
+ const stash=[],keep=h=>{stash.push(h);return '\u0000'+(stash.length-1)+'\u0000'};
+ let t=String(src==null?'':src).replace(/\u0000/g,'');
+ t=t.replace(/`([^`\n]+)`/g,(m,c)=>keep('<code class="msg-code">'+esc(c)+'</code>'));
+ t=t.replace(/!\[([^\]\n]*)\]\(\s*(https?:\/\/[^\s)]+|data:image\/[a-z0-9+.-]+;base64,[A-Za-z0-9+/=]+)(?:\s+"[^"]*")?\s*\)/gi,(m,a,u)=>keep('<img src="'+esc(u)+'" alt="'+esc(a)+'">'));
+ t=t.replace(/\[([^\]\n]+)\]\(\s*((?:https?:\/\/|mailto:)[^\s)]+)(?:\s+"[^"]*")?\s*\)/gi,(m,a,u)=>keep('<a href="'+esc(u)+'">'+mdEmph(esc(a))+'</a>'));
+ t=t.replace(/<(\/?)(b|i|u|s|em|strong|del|ins|mark|small|sub|sup|span|font|kbd|ruby|rt|rp|br|a|img|code)((?:\s[^<>]*)?)\/?>/gi,m=>keep(m));
+ t=esc(t);
+ t=mdEmph(t);
+ t=t.replace(/(^|[^\w"'>=\u0000])(https?:\/\/[^\s<>"'“”‘’）)】」』\u0000]+)/g,(m,pre,u)=>{const tail=(u.match(/[.,;:!?，。；：！？、]+$/)||[''])[0];if(tail)u=u.slice(0,-tail.length);return pre+'<a href="'+u+'">'+u+'</a>'+tail});
+ t=t.replace(/\u0000(\d+)\u0000/g,(m,n)=>stash[+n]);
+ return t.indexOf('<')>=0?sanitizeHtml(t):t}
+function mdSpeaker(t){let m=t.match(/^\*\*([^*：:]{1,30})[：:]\*\*\s*([\s\S]*)$/);if(m)return [m[1],m[2]];m=t.match(/^(?:\*\*(.{1,30}?)\*\*|([^：:]{1,18}))[：:](.*)$/);return m?[m[1]||m[2],m[3]||'']:null}
+function mdListHtml(items){let html='';const stack=[];
+ for(const it of items){
+  while(stack.length&&it.ind<stack[stack.length-1].ind)html+='</li></'+stack.pop().tag+'>';
+  const top=stack[stack.length-1];
+  const want=it.ord?'ol':'ul';
+  if(top&&it.ind===top.ind&&top.tag!==want){html+='</li></'+stack.pop().tag+'>'}
+  const top2=stack[stack.length-1];
+  if(!top2||it.ind>top2.ind){html+='<'+want+' class="msg-list"'+(it.ord&&!stack.length&&it.num>1?' start="'+it.num+'"':'')+'>';stack.push({ind:it.ind,tag:want})}
+  else html+='</li>';
+  let txt=it.txt,task='';const tm=txt.match(/^\[( |x|X)\]\s+([\s\S]*)$/);if(tm){task='<span class="msg-task">'+(tm[1]===' '?'☐':'☑')+'</span> ';txt=tm[2]}
+  html+='<li>'+task+inlineFormat(txt).replace(/\n/g,'<br>');
+ }
+ while(stack.length)html+='</li></'+stack.pop().tag+'>';
+ return html}
+function mdBlocks(text,narr){
+ if(!text||!text.trim())return '';
+ const lines=text.split('\n'),out=[];let i=0;
+ const rxHead=/^\s{0,3}(#{1,6})\s+(.+?)\s*#*\s*$/,rxHr=/^\s{0,3}([-*_])(?:\s*\1){2,}\s*$/,rxList=/^(\s*)([-*+•]|\d{1,3}[.)、])\s+(\S.*)$/,rxSep=/^\s*\|?\s*:?-{2,}:?\s*(?:\|\s*:?-{2,}:?\s*)*\|?\s*$/,rxQuote=/^\s*>/,rxBlockHtml=/^\s*<(div|p|table|details|center|ul|ol|h[1-6]|blockquote|pre|section|article|figure|hr|dl|style)\b/i;
+ const startsBlock=(l,n)=>rxHead.test(l)||rxHr.test(l)||rxQuote.test(l)||rxList.test(l)||rxBlockHtml.test(l)||(l.includes('|')&&n!==undefined&&n.includes('|')&&n.includes('-')&&rxSep.test(n));
+ const splitRow=r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').replace(/\\\|/g,'\u0001').split('|').map(x=>x.trim().replace(/\u0001/g,'|'));
+ const quoteCard=(n,s)=>'<blockquote class="msg-quote"><strong>'+esc(n)+'：</strong>'+inlineFormat((s||'').trim())+'</blockquote>';
+ while(i<lines.length){
+  const l=lines[i];
+  if(!l.trim()){i++;continue}
+  let m;
+  if((m=l.match(rxBlockHtml))){
+   const tn=m[1].toLowerCase(),stopBlank=/^(p|h[1-6]|hr)$/.test(tn);
+   const openRx=new RegExp('<'+tn+'(?=[\\s>/])(?![^>]*/>)','gi'),closeRx=new RegExp('</'+tn+'\\s*>','gi');
+   let depth=0;const buf=[];
+   while(i<lines.length&&buf.length<800){const ln=lines[i];buf.push(ln);depth+=(ln.match(openRx)||[]).length-(ln.match(closeRx)||[]).length;i++;if(tn==='hr'||depth<=0)break;if(stopBlank&&i<lines.length&&!lines[i].trim())break}
+   if(tn!=='style')out.push('<div class="msg-html">'+sanitizeHtml(buf.join('\n').replace(/>[ \t]*\n[ \t]*</g,'><'))+'</div>');
+   continue}
+  if((m=l.match(rxHead))){out.push('<div class="msg-h msg-h'+m[1].length+'">'+inlineFormat(m[2])+'</div>');i++;continue}
+  if(rxHr.test(l)){out.push('<hr class="msg-hr">');i++;continue}
+  if(l.includes('|')&&i+1<lines.length&&lines[i+1].includes('|')&&lines[i+1].includes('-')&&rxSep.test(lines[i+1])){
+   const head=splitRow(l),al=splitRow(lines[i+1]).map(c=>/^:-+:$/.test(c)?'center':/-+:$/.test(c)?'right':/^:-+/.test(c)?'left':'');i+=2;
+   const rows=[];while(i<lines.length&&lines[i].trim()&&lines[i].includes('|')){rows.push(splitRow(lines[i]));i++}
+   const cell=(tag,c,k)=>'<'+tag+(al[k]?' style="text-align:'+al[k]+'"':'')+'>'+inlineFormat(c)+'</'+tag+'>';
+   out.push('<div class="msg-table-wrap"><table class="msg-table"><thead><tr>'+head.map((c,k)=>cell('th',c,k)).join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+head.map((_,k)=>cell('td',r[k]||'',k)).join('')+'</tr>').join('')+'</tbody></table></div>');
+   continue}
+  if(rxQuote.test(l)){
+   const buf=[];while(i<lines.length&&rxQuote.test(lines[i])){buf.push(lines[i].replace(/^\s*(?:>\s?)+/,''));i++}
+   let plain=[];const flush=()=>{if(plain.length){out.push('<blockquote class="msg-quote">'+plain.map(inlineFormat).join('<br>')+'</blockquote>');plain=[]}};
+   for(const q of buf){const t=q.trim();if(!t){flush();continue}const sp=mdSpeaker(t);if(sp){flush();out.push(quoteCard(sp[0],sp[1]))}else plain.push(t)}
+   flush();continue}
+  if(rxList.test(l)){
+   const items=[];
+   while(i<lines.length){
+    const ln=lines[i],lm=ln.match(rxList);
+    if(lm){items.push({ind:lm[1].replace(/\t/g,'  ').length,ord:/\d/.test(lm[2]),num:parseInt(lm[2],10)||1,txt:lm[3]});i++;continue}
+    if(!ln.trim()){let j=i+1;while(j<lines.length&&!lines[j].trim())j++;if(j<lines.length&&j-i<=2&&rxList.test(lines[j])){i=j;continue}break}
+    if(/^\s{2,}\S/.test(ln)&&items.length&&!rxBlockHtml.test(ln)){items[items.length-1].txt+='\n'+ln.trim();i++;continue}
+    break}
+   out.push(mdListHtml(items));continue}
+  const buf=[];
+  while(i<lines.length&&lines[i].trim()&&!(buf.length&&startsBlock(lines[i],lines[i+1]))){buf.push(lines[i]);i++}
+  if(narr){
+   const clean=buf.map(x=>x.trim()).filter(Boolean);
+   const isDia=clean.every(x=>/^>/.test(x)||mdSpeaker(x)||/^[“「『"][\s\S]*[”」』"]$/.test(x));
+   if(isDia){for(const line of clean){const sp=mdSpeaker(line);out.push(sp?quoteCard(sp[0],sp[1]):'<blockquote class="msg-quote">'+inlineFormat(line)+'</blockquote>')}}
+   else out.push('<div class="msg-narration">'+clean.map(inlineFormat).join('<br>')+'</div>')
+  }else out.push('<div class="msg-basic">'+buf.map(inlineFormat).join('<br>')+'</div>')
+ }
+ return out.join('')}
+const MD_CODE_LANGS=new Set('js javascript ts typescript jsx tsx json css scss html xml yaml yml python py java c cpp cs csharp go rust rs php sql sh bash shell zsh powershell ps1 lua ruby rb swift kotlin kt md markdown diff ini toml'.split(' '));
+function mdCodeBox(lang,body){const isCode=MD_CODE_LANGS.has(lang);return '<div class="msg-textbox'+(isCode?' is-code':'')+'"><div class="msg-textbox-label"><span>'+esc((lang||'text').toUpperCase())+'</span><button class="msg-textbox-copy" onclick="copyTextBlock(this)">复制</button></div><div class="msg-textbox-content">'+esc(body)+'</div></div>'}
+function _renderRichText(text){
+ text=text.replace(/<\/?(?:content|reply|output|response|answer|story|narrative)\s*>/gi,'');
+ const narr=/^\s*>|^\s*\*\*[^*\n]{1,30}\*\*\s*[：:]|^\s*\*\*[^*\n]{1,30}[：:]\*\*/m.test(text);
+ const re=/```([a-zA-Z0-9_+#.-]*)[^\S\n]*\n?([\s\S]*?)(?:```|$)|<(think(?:ing)?|reasoning|thought)>([\s\S]*?)(?:<\/\3>|$)/gi;
+ let html='',last=0,m;
+ while((m=re.exec(text))){
+  html+=mdBlocks(text.slice(last,m.index),narr);
+  if(m[3]!==undefined)html+='<details class="msg-thought"><summary>已思考</summary><div class="msg-thought-body">'+esc((m[4]||'').trim())+'</div></details>';
+  else html+=mdCodeBox((m[1]||'text').toLowerCase(),(m[2]||'').replace(/\n$/,''));
+  last=re.lastIndex;if(re.lastIndex===m.index)re.lastIndex++}
+ html+=mdBlocks(text.slice(last),narr);
+ return html}
+const _mdCache=new Map();
+function renderRichText(raw){
+ const text=String(raw||'').replace(/\r\n?/g,'\n');
+ if(text.length>60000)return _renderRichText(text);
+ if(_mdCache.has(text)){const v=_mdCache.get(text);_mdCache.delete(text);_mdCache.set(text,v);return v}
+ const html=_renderRichText(text);_mdCache.set(text,html);if(_mdCache.size>240)_mdCache.delete(_mdCache.keys().next().value);return html}
+
+/* ===== 线下美化：兼容 Petrichor 线下聊天页的类名 / 结构 / 状态钩子（v6.7） ===== */
+const OFF_ICON={
+ back:'<path d="m15 18-6-6 6-6"/>',
+ user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+ copy:'<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+ stop:'<rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/>',
+ next:'<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+ edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+ bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+ trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+ checkSq:'<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ square:'<rect width="18" height="18" x="3" y="3" rx="2"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/>',
+ branch:'<line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/>',
+ spin:'<path d="M21 12a9 9 0 1 1-6.22-8.56"/>'
+};
+const oi=(k,w=12)=>'<svg viewBox="0 0 24 24" width="'+w+'" height="'+w+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+OFF_ICON[k]+'</svg>';
+let offlineSel={on:false,ids:new Set(),chatId:''},offOpenAct=-1,offPenOpen=false;
+
+function offlineCfg(){const o=db.offline=db.offline||{};if(!Array.isArray(o.schemes))o.schemes=[];if(!o.avatars||typeof o.avatars!=='object')o.avatars={};if(o.active===undefined)o.active='';if(o.blur===undefined)o.blur=0;if(o.font===undefined)o.font='';if(o.wallpaper===undefined)o.wallpaper='';if(o.defaultOn===undefined)o.defaultOn=false;return o}
+function activeOfflineCss(){const o=offlineCfg();return (o.schemes.find(x=>x.id===o.active)||{}).css||''}
+function offlineOn(c){const k=c&&c.settings&&c.settings.skin;return k==='offline'||(k!=='normal'&&!!offlineCfg().defaultOn)}
+function toggleOfflineSkin(id){const c=db.chats.find(x=>x.id===id);if(!c)return;c.settings=c.settings||{};c.settings.skin=offlineOn(c)?'normal':'offline';save();closeModal();if(activeChat===id&&page==='chat')renderChat();toast(c.settings.skin==='offline'?'已切换为线下美化样式':'已切换为默认样式')}
+
+function offAvatar(c,isUser,extra){const id=isUser?c.uuId:c.charId,url=offlineCfg().avatars[id],name=isUser?(c.uuName||'我'):(c.charName||c.simulatorName||'CHAR');const cls='offline-msg-avatar '+(isUser?'offline-msg-avatar-btn ':'')+(extra||'');
+ return url?'<img class="'+cls+'" src="'+esc(url)+'" alt="" referrerpolicy="no-referrer">':'<span class="'+cls+' off-ph">'+esc([...String(name)][0]||'?')+'</span>'}
+function offSwitcherHTML(c){const msgs=c.messages||[],ch=db.chars.find(x=>x.id===c.charId),opens=getCharOpenings(ch),idx=Math.max(0,Math.min(opens.length-1,Number(c.openingIndex)||0)),started=msgs.some(m=>m.role==='user');
+ if(!(opens.length>1&&!started))return '';
+ return '<div class="chat-opening-switch"><button onclick="switchChatOpening(-1)" aria-label="上一个开场白">‹</button><button class="opening-pick" onclick="toggleOpeningMenu(event)" aria-label="选择开场白"><span class="opening-name">'+esc(ch?.name||'CHAR')+'</span><span class="opening-label">'+(idx+1)+'/'+opens.length+'</span><span class="opening-caret">▾</span></button><button onclick="switchChatOpening(1)" aria-label="下一个开场白">›</button></div><div class="opening-menu hidden" id="openingMenu">'+opens.map((t,i)=>'<button class="'+(i===idx?'active':'')+'" onclick="setChatOpening('+i+')"><b>'+(i+1)+'</b><span>'+esc(String(t).replace(/<!--[\s\S]*?-->/g,'').replace(/\s+/g,' ').trim().slice(0,38)||'（空）')+'</span></button>').join('')+'</div>'}
+function offlineEmptyHTML(c){const ch=db.chars.find(x=>x.id===c.charId),opens=getCharOpenings(ch),name=c.charName||c.simulatorName||'故事即将开始';
+ return '<div class="text-center"><button type="button" title="查看心声" class="offline-msg-avatar-btn" onclick="offOpenChar()">'+offAvatar(c,false,'off-lg')+'</button><div class="space-y-1"><h4>'+esc(name)+'</h4><p>'+(c.simulatorId?'发送第一条消息，开始这场独立模拟。':(c.charId?'发送第一条消息，开启你们的故事。':'先选择 CHAR 与 UU 人设，或直接开始输入。'))+'</p></div><div class="flex">'+(opens.length?'<button type="button" onclick="setChatOpening(0)">载入开场白</button>':'')+'<button type="button" onclick="offKickoff()">让 '+esc(c.charName||'CHAR')+' 开局</button></div></div>'}
+function offBtn(label,icon,onclick,title,cls){return '<button type="button" onclick="'+onclick+'" class="'+(cls||'')+'" title="'+esc(title||label)+'">'+oi(icon,12)+'<span>'+label+'</span></button>'}
+function offlineMsgHTML(c,m,i,isLast){
+ const isUser=m.role==='user',versions=Array.isArray(m.versions)?m.versions:[],total=versions.length+1,viewIndex=Math.max(0,Math.min(total-1,replyVersionViews[i]??(total-1))),viewed=viewIndex===total-1?{content:m.content,choices:m.choices||[]}:(versions[viewIndex]||{content:'',choices:[]});
+ const sel=offlineSel.on&&offlineSel.ids.has(i),roleCls=sel?'ring-2':(isUser?'offline-msg-user':'offline-msg-assistant');
+ const time=m.ts?new Date(m.ts).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):'';
+ const text=String(plainContent(viewed.content)||'').trim(),gen=!isUser&&m.generating;
+ const name=isUser?(c.uuName||'我'):(c.charName||m.name||'CHAR');
+ const avatar=isUser?offAvatar(c,true):'<button type="button" title="查看心声" onclick="offOpenChar()" class="offline-msg-avatar-btn">'+offAvatar(c,false)+'</button>';
+ const who='<div class="offline-msg-who">'+(offlineSel.on?'<button type="button" class="mr-1" onclick="event.stopPropagation();toggleOffSel('+i+')">'+(sel?oi('checkSq',16):oi('square',16))+'</button>':'')+avatar+'<div class="flex"><span class="offline-msg-name"'+(isUser?'':' title="查看心声" onclick="offOpenChar()"')+'>'+esc(name)+'</span>'+(m.isFavorite?'<span class="off-fav">'+oi('bookmark',12)+'</span>':'')+'</div></div>';
+ const meta='<div class="offline-msg-meta"><span class="offline-msg-no">#'+(i+1)+'</span>'+(time?'<span class="offline-msg-time">'+time+'</span>':'')+'<button type="button" class="offline-msg-copy" title="复制" onclick="event.stopPropagation();offCopy('+i+',this)">'+oi('copy',12)+'</button><button type="button" class="offline-msg-more" title="更多操作" onclick="event.stopPropagation();toggleOffActions('+i+',this)">'+oi('more',12)+'</button></div>';
+ let content=(m.thought?'<details class="msg-thought"><summary>已思考</summary><div class="msg-thought-body">'+esc(m.thought)+'</div></details>':'')+(text?renderMessageContent(viewed.content):'');
+ if(gen&&!text)content+='<div class="font-mono offline-gen">'+oi('spin',14).replace('<svg','<svg class="off-spin"')+'<span>'+(m.generatingState==='choices'?'正在生成剧情选项…':'正在生成回复…')+(m.genStart?' '+Math.max(0,Math.floor((Date.now()-m.genStart)/1000))+'s':'')+'</span></div>';
+ else if(gen&&m.generatingState==='choices')content+='<div class="font-mono offline-gen">'+oi('spin',14).replace('<svg','<svg class="off-spin"')+'<span>正在生成剧情选项…</span></div>';
+ const choices=!isUser&&c.settings?.plotChoicesEnabled&&Array.isArray(viewed.choices)?viewed.choices:[];
+ let branches='';
+ if(choices.length)branches='<div class="border-t offline-branches"><div class="offline-branch-title">剧情分支 · 接下来可以这样发展</div><div class="grid">'+choices.map((v,n)=>'<button type="button" class="rounded-xl" onclick="choosePlotOption('+i+','+n+')"><span>路线 '+(n+1)+'</span><p>'+esc(v)+'</p></button>').join('')+'</div><button type="button" class="offline-branch-refresh" onclick="generatePlotChoices('+i+',true)">换一组选项 ↻</button></div>';
+ else if(!isUser&&isLast&&!gen&&c.settings?.plotChoicesEnabled&&viewIndex===total-1&&text)branches='<div class="border-t offline-branches"><button type="button" class="offline-branch-refresh" onclick="generatePlotChoices('+i+',true)">生成剧情选项 ✦</button></div>';
+ const hist=!isUser&&versions.length?'<div class="reply-history"><button class="reply-nav" '+(viewIndex===0?'disabled':'')+' onclick="moveReplyVersion('+i+',-1)" aria-label="更早版本">‹</button><span class="reply-count">'+(viewIndex+1)+' / '+total+'</span><button class="reply-nav" '+(viewIndex===total-1?'disabled':'')+' onclick="moveReplyVersion('+i+',1)" aria-label="更新版本">›</button></div>'+(viewIndex!==total-1?'<button class="reply-use" onclick="restoreReplyVersion('+i+','+viewIndex+')">采用这一版继续剧情</button>':''):'';
+ let actions='';
+ if(!offlineSel.on){
+  const a=[];
+  if(!isUser&&isLast&&!gen)a.push(offBtn('续写','next','continueLast()','续写这条回复'));
+  if(!isUser&&isLast&&!gen&&!m.isOpening)a.push(offBtn('重回','refresh','regenerateLast()','重新生成这条回复'));
+  a.push(offBtn('编辑','edit','editMessage('+i+')','编辑该消息'));
+  a.push(offBtn(m.isFavorite?'取消收藏':'收藏','bookmark','toggleFavorite('+i+')','收藏'));
+  a.push(offBtn('删除','trash','deleteMessage('+i+')','删除该消息','off-del'));
+  a.push(offBtn('多选','checkSq','enterOffMulti('+i+')','进入多选模式'));
+  a.push(offBtn('分享','share','shareMessage('+i+')','生成分享图'));
+  if(!isUser&&!gen)a.push(offBtn('分支','branch','branchFrom('+i+')','从这里开分支'));
+  actions='<div data-open="'+(offOpenAct===i?'true':'false')+'" class="offline-msg-actions">'+a.join('')+'</div>'}
+ return '<div class="group" data-i="'+i+'"><div class="offline-msg-bubble '+roleCls+'"'+(offlineSel.on?' onclick="toggleOffSel('+i+')"':'')+'><div class="offline-msg-head">'+who+meta+'</div><div class="offline-msg-body"><div class="offline-msg-content">'+content+'</div>'+branches+hist+'</div>'+actions+'</div></div>'}
+function offlineMsgsHTML(c){const msgs=c.messages||[];if(!msgs.length)return offlineEmptyHTML(c);const last=msgs.length-1;return msgs.map((m,i)=>offlineMsgHTML(c,m,i,i===last)).join('')}
+function refreshOfflineMessages(c){const host=$('#offlineHost'),box=$('#offlineMsgs');if(!host||!box)return;const keep=host.scrollTop,stick=chatStick;box.innerHTML=offlineMsgsHTML(c);host.scrollTop=stick?host.scrollHeight:keep;if((c.messages||[]).some(m=>m.role==='user'))document.querySelector('.chat-opening-switch')?.remove()}
+function offOpenChar(){const c=db.chats.find(x=>x.id===activeChat);if(!c)return;if(c.charId)personaDetail('chars',c.charId);else chatSetup(c.id)}
+function offKickoff(){const ta=$('#prompt');if(!ta)return;ta.value='（请你来开场，先写第一段剧情）';sendMessage()}
+function toggleOffActions(i,btn){const a=btn.closest('.offline-msg-bubble')?.querySelector('.offline-msg-actions');if(!a)return;const open=a.dataset.open==='true';document.querySelectorAll('.offline-msg-actions[data-open="true"]').forEach(x=>{x.dataset.open='false'});a.dataset.open=open?'false':'true';offOpenAct=open?-1:i}
+function syncOffSend(){const b=$('#sendBtn'),ta=$('#prompt');if(!b||!ta||!b.classList.contains('offline-input-send'))return;b.disabled=genStop?false:!ta.value.trim()}
+function syncOffPen(){const box=document.querySelector('.offline-input-container'),ta=$('#prompt');if(!box||!ta)return;if(offPenOpen||ta.value.trim()||genStop)box.dataset.pen='1';else delete box.dataset.pen}
+function offRerender(){const h=$('#offlineHost'),y=h?h.scrollTop:0;renderChat();const h2=$('#offlineHost');if(h2){h2.scrollTop=y;chatStick=false}}
+function enterOffMulti(i){const c=db.chats.find(x=>x.id===activeChat);offlineSel={on:true,ids:new Set([i]),chatId:c?.id||''};offOpenAct=-1;offRerender()}
+function exitOffMulti(){offlineSel={on:false,ids:new Set(),chatId:''};offRerender()}
+function toggleOffSel(i){if(!offlineSel.on)return;if(offlineSel.ids.has(i))offlineSel.ids.delete(i);else offlineSel.ids.add(i);offRerender()}
+function offSelAll(){const c=db.chats.find(x=>x.id===activeChat);if(!c)return;const n=c.messages.length;offlineSel.ids=offlineSel.ids.size===n?new Set():new Set(c.messages.map((_,k)=>k));offRerender()}
+async function offCopyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e2){}a.remove();return ok}}
+async function offCopy(i,btn){const c=db.chats.find(x=>x.id===activeChat),m=c?.messages?.[i];if(!m)return;const ok=await offCopyText(plainContent(m.content));toast(ok?'已复制':'复制失败，请长按选择文字复制');if(ok&&btn){const old=btn.innerHTML;btn.innerHTML=oi('check',12);setTimeout(()=>{if(btn.isConnected)btn.innerHTML=old},1200)}}
+async function offCopySel(){const c=db.chats.find(x=>x.id===activeChat);if(!c||!offlineSel.ids.size){toast('还没有选中消息');return}const t=[...offlineSel.ids].sort((a,b)=>a-b).map(k=>plainContent(c.messages[k]?.content)).join('\n\n');const ok=await offCopyText(t);toast(ok?'已复制 '+offlineSel.ids.size+' 条':'复制失败')}
+function offDelSel(){const c=db.chats.find(x=>x.id===activeChat);if(!c||!offlineSel.ids.size){toast('还没有选中消息');return}if(!confirm('删除选中的 '+offlineSel.ids.size+' 条消息？'))return;[...offlineSel.ids].sort((a,b)=>b-a).forEach(k=>c.messages.splice(k,1));save();offlineSel={on:false,ids:new Set(),chatId:''};renderChat()}
+function toggleFavorite(i){const c=db.chats.find(x=>x.id===activeChat),m=c?.messages?.[i];if(!m)return;m.isFavorite=!m.isFavorite;save();refreshMessages()}
+async function continueLast(){
+ const c=db.chats.find(x=>x.id===activeChat);if(!c||genStop)return;const m=c.messages[c.messages.length-1];if(!m||m.role!=='assistant')return;
+ if(!db.api.url||!db.api.model){toast('请先在 API 设置中填写接口地址和模型');showPage('api');return}
+ chatStick=true;m.content=plainContent(m.content);const base=m.content;m.generating=true;m.generatingState='reply';refreshMessages();setSendStop(true);
+ const ctl=new AbortController();let stopped=false;genStop=()=>{stopped=true;ctl.abort()};genChatId=c.id;
+ try{
+  const limit=Number(c.settings.context)||Number(db.api.context)||24,maxTokens=Number(c.settings.max_tokens)||Number(db.api.max_tokens)||2048;
+  const history=c.messages.slice(0,-1).slice(-limit).map(x=>({role:x.role,content:plainContent(x.content)}));
+  const messages=[{role:'system',content:systemPrompt(c)},...history,{role:'assistant',content:base},{role:'user',content:'请紧接上一段最后一句继续写，绝对不要重复前文，不要概括或总结；保持原有格式、文风和剧情，自然写完当前回复。'}];
+  const url=db.api.url.replace(/\/+$/,'').replace(/\/chat\/completions$/,'')+'/chat/completions';
+  const r=await fetch(url,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Authorization':'Bearer '+db.api.key},body:JSON.stringify({model:db.api.model,messages,temperature:c.settings.temperature??Number(db.api.temperature??0.8),max_tokens:maxTokens,stream:!!db.api.stream})});
+  if(!r.ok)throw Error('HTTP '+r.status+': '+(await r.text()).slice(0,200));
+  if(!db.api.stream){const j=await r.json(),ch=j.choices&&j.choices[0];const p=plainContent((ch&&ch.message&&ch.message.content)??(ch&&ch.text)??'');if(p)m.content+=p}
+  else{
+  if(!r.body)throw Error('当前浏览器不支持流式响应');
+  const reader=r.body.getReader(),dec=new TextDecoder();let buf='',lastUI=0;
+  const eat=line=>{line=line.trim();if(!line.startsWith('data:'))return;const d=line.slice(5).trim();if(!d||d==='[DONE]')return;try{const j=JSON.parse(d),ch=j.choices&&j.choices[0];const p=plainContent((ch&&ch.delta&&ch.delta.content)??(ch&&ch.message&&ch.message.content)??'');if(p)m.content+=p}catch(e){}};
+  while(true){const {value,done}=await reader.read();if(done)break;buf+=dec.decode(value,{stream:true});const lines=buf.split(/\r?\n/);buf=lines.pop()||'';lines.forEach(eat);const now=Date.now();if(now-lastUI>90){lastUI=now;refreshMessages()}}
+  buf+=dec.decode();if(buf.trim())eat(buf);}
+ }catch(e){if(!stopped){m.content=m.content+'\n\n[续写失败] '+e.message;toast('续写失败，请检查设置')}}
+ finally{genStop=null;genChatId='';m.generating=false;delete m.generatingState;c.updated=Date.now();save();refreshMessages();setSendStop(false);renderSidebar()}
+}
+
+function renderOfflineChat(c){
+ document.body.classList.add('offline-skin');
+ setTop(c.title||'新聊天','');$('#chatMenuBtn').classList.add('hidden');
+ if(offlineSel.chatId!==c.id&&!offlineSel.on)offlineSel={on:false,ids:new Set(),chatId:c.id};
+ if(offlineSel.on&&offlineSel.chatId!==c.id)offlineSel={on:false,ids:new Set(),chatId:c.id};
+ const o=offlineCfg(),css=activeOfflineCss(),msgs=c.messages||[];
+ const fonts={serif:"'Songti SC','Source Han Serif SC','Noto Serif CJK SC',SimSun,serif",mono:"ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace",kai:"'Kaiti SC','STKaiti','KaiTi',serif"};
+ const ff=fonts[o.font]?' style="font-family:'+fonts[o.font].replace(/"/g,"'")+'"':'';
+ const wp=/^(https?:\/\/|data:image\/)/i.test(o.wallpaper||'')?'<div class="offline-wallpaper fixed inset-0 z-0" style="background-image:url(&quot;'+esc(o.wallpaper)+'&quot;);filter:blur('+(Number(o.blur)||0)+'px)"></div>':'';
+ const name=c.charName||c.simulatorName||c.title||'CHAR';
+ const headAv=offlineCfg().avatars[c.charId]?'<img src="'+esc(offlineCfg().avatars[c.charId])+'" alt="" referrerpolicy="no-referrer">':'<span class="off-ph">'+esc([...String(name)][0]||'?')+'</span>';
+ const right=offlineSel.on?'<button type="button" onclick="exitOffMulti()">完成</button>':'<div class="flex"><button type="button" title="绑定面具（仅本分支）" onclick="chatSetup(\''+c.id+'\')">'+oi('user',16)+'</button><button type="button" title="支线窗口与存档管理" onclick="quickChatMenu(\''+c.id+'\')">'+oi('book',16)+'</button><button type="button" title="线下详情与剧本设定" onclick="chatSettings(\''+c.id+'\')">'+oi('more',16)+'</button></div>';
+ const header='<div class="offline-head offline-header"><div class="offline-head-bar"><div class="justify-self-start"><button type="button" title="返回" onclick="showPage(\'chats\')">'+oi('back',20)+'</button></div><div class="text-center"><h1><span class="chat-head-avatar" style="display:none">'+headAv+'</span><span class="chat-head-name">'+esc(name)+'</span></h1></div><div class="justify-self-end">'+right+'</div></div></div>';
+ const footer=offlineSel.on
+  ?'<div class="offline-multibar"><div class="offline-multibar-in"><button type="button" onclick="offSelAll()">全选</button><button type="button" onclick="offCopySel()">批量复制 ('+offlineSel.ids.size+')</button><button type="button" class="off-del" onclick="offDelSel()">批量删除 ('+offlineSel.ids.size+')</button></div></div>'
+  :'<div class="offline-input-container"><div class="offline-input-box"><div class="offline-input-field" onclick="$(\'#prompt\').focus()"><textarea id="prompt" rows="1" placeholder="输入消息..." enterkeyhint="enter"></textarea></div><button type="button" id="sendBtn" class="offline-input-send" title="发送消息" disabled onclick="sendMessage()">'+oi('send',16)+'</button></div></div>';
+ const safeCss=String(css).replace(/<\/style/gi,'<\\/style');
+ $('#view').innerHTML='<div id="mono-offline-chat-root" class="offline-chat-container"'+ff+'>'+(safeCss?'<style id="mono-offline-custom-css">'+safeCss+'</style>':'')+wp+header+'<div class="offline-scroll-host" id="offlineHost">'+offSwitcherHTML(c)+'<div class="offline-scroll offline-chat-scroll" id="offlineMsgs">'+offlineMsgsHTML(c)+'</div></div>'+footer+'</div>';
+ const root=$('#mono-offline-chat-root'),host=$('#offlineHost'),ta=$('#prompt');
+ host.scrollTop=host.scrollHeight;chatStick=true;
+ host.addEventListener('scroll',()=>{chatStick=host.scrollHeight-host.scrollTop-host.clientHeight<160},{passive:true});
+ if(ta){
+  const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight,Math.round(innerHeight*0.45))+'px'};
+  ta.addEventListener('input',()=>{chatDrafts[c.id]=ta.value;fit();syncOffSend();syncOffPen()});
+  ta.addEventListener('focus',()=>{offPenOpen=true;syncOffPen()});
+  ta.addEventListener('blur',()=>{offPenOpen=false;syncOffPen()});
+  ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229&&!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)){e.preventDefault();if(!genStop&&ta.value.trim())sendMessage()}});
+  if(chatDrafts[c.id]){ta.value=chatDrafts[c.id];fit()}
+ }
+ if(genStop&&genChatId===c.id)setSendStop(true);else{syncOffSend();syncOffPen()}
+ const ic=document.querySelector('.offline-input-container,.offline-multibar');
+ if(ic&&window.ResizeObserver){new ResizeObserver(()=>root.style.setProperty('--offline-input-h',(ic.offsetHeight+16)+'px')).observe(ic)}
+}
+
+/* ---- 线下美化设置页 ---- */
+const OFF_CLASSES=[
+ ['.offline-chat-container','线下整页（背景 / 滤镜）；深色用 .dark .xxx'],['.offline-head / .offline-header','线下顶栏（返回、面具、书、···）'],['.chat-head-avatar','顶栏头像（默认隐藏，写 display:block !important 打开；自动同步当前 char 头像）'],['.chat-head-name','顶栏名字'],
+ ['.offline-scroll / .offline-chat-scroll','消息滚动区'],['.offline-msg-bubble','每条消息卡片（.ring-2 是多选选中态）'],['.offline-msg-user / .offline-msg-assistant','我 / char 的卡片'],['.offline-msg-head','卡片顶行'],['.offline-msg-who','顶行左侧：头像 + 名字'],['.offline-msg-avatar / .offline-msg-avatar-btn','头像 / 头像按钮'],['.offline-msg-name','名字'],
+ ['.offline-msg-meta','顶行右侧：序号 / 时间 / 复制 / ···'],['.offline-msg-no','#序号'],['.offline-msg-time','时间'],['.offline-msg-copy','复制按钮'],['.offline-msg-more','「···」（默认隐藏，写 display:flex 打开，点它切换操作栏 data-open）'],
+ ['.offline-msg-body','正文区（正文 + 剧情分支）'],['.offline-msg-content','正文排版（字号行高要 !important）'],['.offline-msg-actions[data-open]','操作栏：续写 / 重回 / 编辑 / 收藏 / 删除 / 多选 / 分享 / 分支'],
+ ['.offline-input-container[data-pen="1"]','底部输入栏外框（聚焦 / 有字 / 生成中）'],['.offline-input-box','输入栏一行'],['.offline-input-field','输入框外壳'],['.offline-input-send[data-generating="1"]','发送 / 停止按钮'],
+ ['button[title^="绑定"] / [title^="支线"] / [title^="线下详情"]','顶栏右侧三个按钮'],['.offline-msg-body .border-t .grid button','剧情分支按钮'],['.offline-scroll > .text-center','空状态卡']];
+function rerenderOffPage(){if(page==='offline')renderOfflinePage()}
+function renderOfflinePage(){
+ setTop('线下美化','');$('#chatMenuBtn').classList.add('hidden');
+ const o=offlineCfg(),people=[...db.chars.map(p=>({id:p.id,name:p.name,kind:'CHAR'})),...db.uus.map(p=>({id:p.id,name:p.name,kind:'UU'}))];
+ const radio=(id,label,sub)=>'<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><input type="radio" name="offScheme" '+(o.active===id?'checked':'')+' onchange="setOffActive(\''+id+'\')" style="flex:0 0 auto"><div style="flex:1;min-width:0"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+label+'</div>'+(sub?'<div class="desc">'+sub+'</div>':'')+'</div>'+(id?'<button class="btn small" onclick="editOffScheme(\''+id+'\')">编辑</button>':'')+'</div>';
+ const inp='width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);padding:9px 10px;font-size:16px';
+ $('#view').innerHTML='<div class="page">'+settingsBack()+'<div class="page-head"><div><h1>线下美化</h1><div class="desc">导入你在 Petrichor 小手机里做好的「线下聊天页自定义 CSS」，Story 的聊天会按同一套类名和结构显示，CSS 不用改。</div></div></div>'
+ +'<div class="section"><h3>使用范围</h3><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" '+(o.defaultOn?'checked':'')+' onchange="setOffDefault(this.checked)"><span>所有聊天默认使用线下样式</span></label><p class="desc" style="margin-top:8px">也可以在某个聊天的「聊天管理」里单独切换，单独设置优先于这里。</p></div>'
+ +'<div class="section"><h3>美化方案</h3><div class="toolbar" style="margin-top:8px"><button class="btn primary" onclick="editOffScheme(\'\')">＋ 新建（粘贴 CSS）</button><button class="btn" onclick="document.getElementById(\'offFile\').click()">导入文件</button><input id="offFile" type="file" accept=".css,.txt,.json,.docx" multiple style="display:none" onchange="importOfflineFiles(this)"></div>'
+ +radio('','不使用自定义 CSS','只用默认外观')+o.schemes.map(sc=>radio(sc.id,esc(sc.name),(sc.css||'').length+' 字符')).join('')
+ +'<p class="desc" style="margin-top:8px">支持 .css / .txt / .json / .docx；docx 按「一段一行」读成文本，开头的标题行会自动跳过。</p></div>'
+ +'<div class="section"><h3>字体与壁纸</h3><div class="field"><label>线下页字体</label><select onchange="setOffFont(this.value)">'+[['','默认'],['serif','宋体 / 衬线'],['mono','等宽'],['kai','楷体']].map(([v,t])=>'<option value="'+v+'" '+(o.font===v?'selected':'')+'>'+t+'</option>').join('')+'</select></div>'
+ +'<div class="field" style="margin-top:10px"><label>壁纸（图片链接，留空为不用）</label><input value="'+(/^data:/.test(o.wallpaper||'')?'':esc(o.wallpaper||''))+'" placeholder="'+(/^data:/.test(o.wallpaper||'')?'已使用上传的图片':'https://…')+'" onchange="setOffWall(this.value)" style="'+inp+'"></div>'
+ +'<div class="toolbar"><label class="btn small" style="cursor:pointer">上传壁纸<input type="file" accept="image/*" style="display:none" onchange="uploadOffWall(this)"></label><button class="btn small" onclick="setOffWall(\'\');rerenderOffPage()">清除壁纸</button><label style="display:flex;align-items:center;gap:6px;font-size:13px">模糊 <input type="number" min="0" max="40" value="'+(Number(o.blur)||0)+'" onchange="setOffBlur(this.value)" style="width:64px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);padding:6px"> px</label></div></div>'
+ +'<div class="section"><h3>头像</h3><p class="desc">给 CHAR / UU 设置头像（图片链接或上传），线下页的头像、顶栏头像会用它；没设置则显示名字首字。</p>'
+ +(people.length?people.map(p=>'<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)"><span style="flex:0 0 78px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px"><small class="desc">'+p.kind+'</small> '+esc(p.name)+'</span><input value="'+(/^data:/.test(o.avatars[p.id]||'')?'':esc(o.avatars[p.id]||''))+'" placeholder="'+(/^data:/.test(o.avatars[p.id]||'')?'已上传':'图片链接')+'" onchange="setOffAvatar(\''+p.id+'\',this.value)" style="flex:1;min-width:0;'+inp+';padding:7px 9px;font-size:14px"><label class="btn small" style="cursor:pointer">上传<input type="file" accept="image/*" style="display:none" onchange="uploadOffAvatar(\''+p.id+'\',this)"></label></div>').join(''):'<p class="desc">还没有 CHAR / UU 人设。</p>')+'</div>'
+ +'<div class="section"><details><summary style="cursor:pointer;font-weight:650">可用的类名 / 钩子</summary><ul style="margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px">'+OFF_CLASSES.map(([k,d])=>'<li style="display:flex;gap:8px;font-size:12px;line-height:1.6"><code style="flex:0 0 auto;max-width:48%;overflow-wrap:anywhere">'+esc(k)+'</code><span class="desc">'+esc(d)+'</span></li>').join('')+'</ul><p class="desc" style="margin-top:10px">某个样式没生效就在属性后面加 !important。Story 没有小手机的「心声」，点头像 / 名字会打开 CHAR 人设；没有「归档」「翻译块」，其余结构保持一致。</p></details></div></div>'}
+function setOffDefault(v){offlineCfg().defaultOn=!!v;save()}
+function setOffActive(id){offlineCfg().active=id;save();toast(id?'已切换方案':'已关闭自定义 CSS')}
+function editOffScheme(id){const o=offlineCfg(),sc=o.schemes.find(x=>x.id===id)||{name:'',css:''};modal('<div class="modal-head"><h2>'+(id?'编辑方案':'新建方案')+'</h2><button class="icon-btn" onclick="closeModal()">×</button></div><div class="form"><div class="field"><label>方案名称</label><input id="offName" value="'+esc(sc.name)+'" placeholder="例如 仿 X（推特）" style="width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);padding:10px;font-size:16px"></div><div class="field"><label>自定义 CSS</label><textarea id="offCss" style="min-height:260px" spellcheck="false" placeholder="把小手机「线下 → 美化 → 自定义 CSS」里的代码整段粘贴到这里">'+esc(sc.css)+'</textarea></div></div><div class="modal-actions">'+(id?'<button class="btn danger" onclick="delOffScheme(\''+id+'\')">删除</button>':'')+'<button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveOffScheme(\''+id+'\')">保存</button></div>')}
+function saveOffScheme(id){const o=offlineCfg(),name=$('#offName').value.trim()||'未命名方案',css=$('#offCss').value;let sc=o.schemes.find(x=>x.id===id);if(sc){sc.name=name;sc.css=css}else{sc={id:uid(),name,css};o.schemes.push(sc);if(!o.active)o.active=sc.id}save();closeModal();rerenderOffPage()}
+function delOffScheme(id){if(!confirm('删除这个方案？'))return;const o=offlineCfg();o.schemes=o.schemes.filter(x=>x.id!==id);if(o.active===id)o.active=o.schemes[0]?.id||'';save();closeModal();rerenderOffPage()}
+async function readDocxText(file){
+ const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer);
+ let e=buf.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('不是有效的 docx');
+ const cnt=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true),entry=null;
+ for(let k=0;k<cnt;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const method=dv.getUint16(p+10,true),csize=dv.getUint32(p+20,true),nlen=dv.getUint16(p+28,true),xlen=dv.getUint16(p+30,true),clen=dv.getUint16(p+32,true),off=dv.getUint32(p+42,true),nm=new TextDecoder().decode(buf.subarray(p+46,p+46+nlen));if(nm==='word/document.xml'){entry={method,csize,off};break}p+=46+nlen+xlen+clen}
+ if(!entry)throw Error('找不到 docx 正文');
+ const lh=entry.off,nl=dv.getUint16(lh+26,true),xl=dv.getUint16(lh+28,true),data=buf.subarray(lh+30+nl+xl,lh+30+nl+xl+entry.csize);
+ let xml;if(entry.method===0)xml=new TextDecoder().decode(data);else{if(typeof DecompressionStream==='undefined')throw Error('当前浏览器无法解压 docx，请改用 .css / .txt');xml=await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}
+ const doc=new DOMParser().parseFromString(xml,'application/xml'),lines=[];
+ for(const pe of doc.getElementsByTagNameNS('*','p')){let t='';for(const n of pe.getElementsByTagNameNS('*','*')){const ln=n.localName;if(ln==='t')t+=n.textContent;else if(ln==='tab')t+='\t';else if(ln==='br')t+='\n'}lines.push(t)}
+ return lines.join('\n')}
+function cleanCssText(t,fromDocx){t=String(t||'').replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');if(!fromDocx)return t.trim();const L=t.split('\n');let k=0;while(k<L.length&&!/[{};]|\/\*|\*\/|@|:/.test(L[k]))k++;return L.slice(k).join('\n').trim()}
+async function importOfflineFiles(input){
+ const files=[...(input.files||[])];input.value='';if(!files.length)return;const o=offlineCfg();let n=0;const fail=[];
+ for(const f of files){try{
+  const ext=(f.name.split('.').pop()||'').toLowerCase();let css='',name=f.name.replace(/\.[^.]+$/,'');
+  if(ext==='docx')css=cleanCssText(await readDocxText(f),true);
+  else{const raw=await f.text();
+   if(ext==='json'){try{const j=JSON.parse(raw),cand=Array.isArray(j)?j[0]:j;if(typeof j==='string')css=j;else if(cand&&typeof cand==='object'){const pick=k=>typeof cand[k]==='string'&&cand[k].trim()?cand[k]:'';css=pick('customOfflineCss')||pick('css')||pick('offlineCss')||pick('customCss')||pick('content')||pick('code')||pick('text');if(typeof cand.name==='string'&&cand.name.trim())name=cand.name.trim()}}catch(e){css=raw}}
+   else css=cleanCssText(raw,false)}
+  if(!css.trim())throw Error('没有读到 CSS');
+  const sc={id:uid(),name,css};o.schemes.push(sc);if(!o.active)o.active=sc.id;n++
+ }catch(e){fail.push(f.name+'：'+e.message)}}
+ save();rerenderOffPage();toast(n?('已导入 '+n+' 个方案'+(fail.length?'，'+fail.length+' 个失败':'')):('导入失败：'+(fail[0]||'')))}
+function setOffFont(v){offlineCfg().font=v;save()}
+function setOffWall(v){const o=offlineCfg();v=String(v||'').trim();if(v&&!/^(https?:\/\/|data:image\/)/i.test(v)){toast('壁纸需要是 http(s) 图片链接');return}o.wallpaper=v;save()}
+function setOffBlur(v){offlineCfg().blur=Math.max(0,Math.min(40,Number(v)||0));save()}
+function offImgDataUrl(file,max,q,square){return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const img=new Image();img.onerror=rej;img.onload=()=>{const w=img.width,h=img.height;let sx=0,sy=0,sw=w,sh=h,cw,ch;if(square){const s=Math.min(w,h);sx=(w-s)/2;sy=(h-s)/2;sw=sh=s;cw=ch=Math.min(max,s)}else{const k=Math.min(1,max/Math.max(w,h));cw=Math.round(w*k);ch=Math.round(h*k)}const cv=document.createElement('canvas');cv.width=cw;cv.height=ch;cv.getContext('2d').drawImage(img,sx,sy,sw,sh,0,0,cw,ch);res(cv.toDataURL('image/jpeg',q))};img.src=fr.result};fr.readAsDataURL(file)})}
+async function uploadOffWall(input){const f=input.files&&input.files[0];input.value='';if(!f)return;try{offlineCfg().wallpaper=await offImgDataUrl(f,1280,.8,false);save();rerenderOffPage();toast('壁纸已设置')}catch(e){toast('图片读取失败')}}
+function setOffAvatar(id,v){const o=offlineCfg();v=String(v||'').trim();if(v&&!/^(https?:\/\/|data:image\/)/i.test(v)){toast('头像需要是 http(s) 图片链接');return}if(v)o.avatars[id]=v;else delete o.avatars[id];save()}
+async function uploadOffAvatar(id,input){const f=input.files&&input.files[0];input.value='';if(!f)return;try{offlineCfg().avatars[id]=await offImgDataUrl(f,192,.85,true);save();rerenderOffPage();toast('头像已设置')}catch(e){toast('图片读取失败')}}
+
 function closeModal(){$('#modalRoot').innerHTML=''}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const ov=document.querySelector('.longtext-overlay');if(ov){ov.remove();return}if($('#modalRoot')&&$('#modalRoot').innerHTML.trim())closeModal()});
 updateThemeIcons();
