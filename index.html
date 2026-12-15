@@ -218,17 +218,33 @@ body::after{display:none}
 html,body,button,a,summary,select,label,input,.chat-item,.nav-btn{touch-action:manipulation}
 button:active,.nav-btn:active,.chat-item:active,.collapse-mini:active,.group-collapse:active{opacity:.7}
 .collapse-mini,.group-collapse{border:none!important;background:transparent!important;box-shadow:none!important;border-radius:6px}
-.picker{border:1px solid var(--line);border-radius:11px;background:var(--bg);overflow:hidden}
-.picker-search{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);padding:10px 12px;font-size:16px;outline:none;border-radius:0}
-.picker-list{max-height:26vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.picker-item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px;color:var(--text);background:transparent}
-.picker-item:last-child{border-bottom:0}
-.picker-item .pn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.picker-item .ps{flex:0 1 45%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:var(--muted)}
-.picker-item i{font-style:normal;color:var(--accent);opacity:0;flex:0 0 auto}
-.picker-item.selected{background:var(--soft);font-weight:600}.picker-item.selected i{opacity:1}
-.picker-item.none{color:var(--muted)}
-.picker-empty{padding:12px;color:var(--muted);font-size:12px}
+.picker{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color .15s,box-shadow .15s}
+.picker:not(.collapsed){border-color:var(--accent);box-shadow:0 0 0 3px rgba(127,127,127,.15)}
+.picker-head{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;text-align:left;background:transparent;color:var(--text)}
+.picker-head:hover{background:var(--soft)}
+.pk-av{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;background:var(--accent);color:var(--bg);font-size:15px;font-weight:700;font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+.pk-av.is-none{background:var(--soft);color:var(--muted)}
+.pk-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pk-txt b{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-txt small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pk-cur.is-none{color:var(--muted);font-weight:500}
+.pk-caret{flex:0 0 auto;color:var(--muted);display:grid;transition:transform .2s}
+.picker:not(.collapsed) .pk-caret{transform:rotate(180deg)}
+.picker.collapsed .picker-body{display:none}
+.picker-body{border-top:1px solid var(--line)}
+.picker-searchbox{display:flex;align-items:center;gap:8px;margin:10px 12px 4px;padding:0 12px;background:var(--soft);border-radius:12px}
+.picker-searchbox svg{flex:0 0 auto;color:var(--muted)}
+.picker-search{flex:1;min-width:0;width:auto;border:0;background:transparent;color:var(--text);padding:10px 0;font-size:16px;outline:none;border-radius:0}
+.picker-list{max-height:30vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 8px 8px}
+.picker-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:8px;margin:2px 0;border-radius:12px;color:var(--text);background:transparent}
+.picker-item:hover,.picker-item.selected{background:var(--soft)}
+.picker-item .pk-av{width:32px;height:32px;flex-basis:32px;border-radius:11px;font-size:13px}
+.picker-item.none .pk-av{background:var(--soft);color:var(--muted)}
+.picker-item.none .pn{color:var(--muted);font-weight:500}
+.pk-check{width:20px;height:20px;flex:0 0 20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent}
+.picker-item.selected .pk-check{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.picker-searchbox .picker-search{background:transparent!important;border:0!important;box-shadow:none!important;padding:10px 0!important;border-radius:0}
+.picker-empty{padding:14px;color:var(--muted);font-size:13px;text-align:center}
 .msg-basic{margin:0 0 .9em}.msg-basic:last-child{margin-bottom:0}
 .msg-h{font-weight:700;line-height:1.45;margin:1.1em 0 .5em;white-space:normal}.msg-h:first-child{margin-top:0}
 .msg-h1{font-size:1.45em}.msg-h2{font-size:1.28em}.msg-h3{font-size:1.14em}.msg-h4,.msg-h5,.msg-h6{font-size:1em}
@@ -736,9 +752,11 @@ function newChat(charId=''){
  db.chats.unshift(c);activeChat=c.id;save();page='chat';render();if(!charId)chatSetup(c.id);
 }
 function chatSetup(id){const c=db.chats.find(x=>x.id===id);if(!c)return;const charOptions=db.chars.map(p=>`<option value="${p.id}" ${p.id===c.charId?'selected':''}>${esc(p.name)}</option>`).join('');const uuOptions=db.uus.map(p=>{const d=p.linkedCharName?'为 '+p.linkedCharName+' 的人设':(p.description||'');return `<option value="${p.id}" ${p.id===c.uuId?'selected':''}>${esc(p.name+(d?' · '+d.replace(/\s+/g,' ').slice(0,40):''))}</option>`}).join('');modal(`<div class="modal-head"><h2>设置这段故事</h2><button class="icon-btn" onclick="closeModal()">×</button></div><div class="form"><div class="field"><label>选择 CHAR</label>${pickerHTML('pickChar',db.chars.map(p=>({id:p.id,name:p.name,sub:''})),c.charId,'暂不选择','搜索 CHAR…')}</div><div class="field"><label>选择 UU</label>${pickerHTML('pickUU',db.uus.map(p=>{const d=p.linkedCharName?'为 '+p.linkedCharName+' 的人设':(p.description||'');return {id:p.id,name:p.name,sub:d.replace(/\s+/g,' ').slice(0,30)}}),c.uuId,'暂不选择','搜索 UU…')}</div><div class="field"><label>聊天名称</label><input id="pickTitle" value="${esc(c.title)}"></div></div><div class="modal-actions"><button class="btn" onclick="closeModal()">稍后</button><button class="btn primary" onclick="saveChatSetup('${id}')">确认</button></div>`)}
-function pickerHTML(id,items,cur,noneLabel,ph){cur=cur||'';const row=(v,name,sub,cls)=>`<button type="button" class="picker-item ${cls||''} ${v===cur?'selected':''}" data-id="${esc(v)}" data-q="${esc((name+' '+sub).toLowerCase())}" onclick="setPick('${id}',this.dataset.id)"><span class="pn">${esc(name)}</span>${sub?`<span class="ps">${esc(sub)}</span>`:''}<i>✓</i></button>`;return `<div class="picker"><input type="hidden" id="${id}" value="${esc(cur)}"><input class="picker-search" type="search" placeholder="${ph}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="filterPicker('${id}',this.value)"><div class="picker-list" id="${id}List">${row('',noneLabel,'','none')}${items.map(p=>row(p.id,p.name,p.sub||'')).join('')}<div class="picker-empty hidden">没有匹配的结果</div></div></div>`}
+function pickerHTML(id,items,cur,noneLabel,ph){cur=cur||'';const ini=n=>esc([...String(n||'?')][0]||'?'),chk='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';const row=(v,name,sub,cls)=>`<button type="button" class="picker-item ${cls||''} ${v===cur?'selected':''}" data-id="${esc(v)}" data-sub="${esc(sub)}" data-q="${esc((name+' '+sub).toLowerCase())}" onclick="setPick('${id}',this.dataset.id)"><span class="pk-av">${cls==='none'?'—':ini(name)}</span><span class="pk-txt"><b class="pn">${esc(name)}</b>${sub?`<small class="ps">${esc(sub)}</small>`:''}</span><span class="pk-check">${chk}</span></button>`;const curItem=items.find(p=>p.id===cur);return `<div class="picker collapsed" id="${id}Box" data-none="${esc(noneLabel)}"><button type="button" class="picker-head" onclick="togglePicker('${id}')" aria-expanded="false"><span class="pk-av ${curItem?'':'is-none'}">${curItem?ini(curItem.name):'—'}</span><span class="pk-txt"><b class="pk-cur ${curItem?'':'is-none'}">${esc(curItem?curItem.name:noneLabel)}</b><small class="pk-sub">${esc(curItem?(curItem.sub||''):'点击选择')}</small></span><span class="pk-caret"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><input type="hidden" id="${id}" value="${esc(cur)}"><div class="picker-body"><label class="picker-searchbox"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="picker-search" type="search" placeholder="${ph}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="filterPicker('${id}',this.value)"></label><div class="picker-list" id="${id}List">${row('',noneLabel,'','none')}${items.map(p=>row(p.id,p.name,p.sub||'')).join('')}<div class="picker-empty hidden">没有匹配的结果</div></div></div></div>`}
 function filterPicker(id,v){const box=$('#'+id+'List');if(!box)return;const ks=String(v||'').trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;box.querySelectorAll('.picker-item').forEach(b=>{const none=b.classList.contains('none'),hit=none?!ks.length:ks.every(k=>b.dataset.q.includes(k));b.classList.toggle('hidden',!hit);if(hit&&!none)n++});box.querySelector('.picker-empty')?.classList.toggle('hidden',n>0||!ks.length)}
-function setPick(id,val){const inp=$('#'+id);if(!inp)return;inp.value=val;$('#'+id+'List')?.querySelectorAll('.picker-item').forEach(b=>b.classList.toggle('selected',b.dataset.id===val));if(id==='pickChar')suggestLinkedUU()}
+function togglePicker(id){const box=$('#'+id+'Box');if(!box)return;const c=box.classList.toggle('collapsed');box.querySelector('.picker-head')?.setAttribute('aria-expanded',c?'false':'true');if(!c){const li=$('#'+id+'List'),sel=li?.querySelector('.picker-item.selected');if(sel)li.scrollTop=Math.max(0,sel.offsetTop-li.offsetTop-40);if(!isTouchDevice())box.querySelector('.picker-search')?.focus()}}
+function isTouchDevice(){try{return matchMedia('(pointer: coarse)').matches}catch{return false}}
+function setPick(id,val){const inp=$('#'+id);if(!inp)return;inp.value=val;const li=$('#'+id+'List');li?.querySelectorAll('.picker-item').forEach(b=>b.classList.toggle('selected',b.dataset.id===val));const box=$('#'+id+'Box');if(box){const hit=[...(li?.querySelectorAll('.picker-item')||[])].find(b=>b.dataset.id===val),cur=box.querySelector('.pk-cur');if(cur){cur.textContent=val&&hit?hit.querySelector('.pn').textContent:box.dataset.none;cur.classList.toggle('is-none',!val)}const av=box.querySelector('.picker-head .pk-av'),sb=box.querySelector('.pk-sub');if(av){av.textContent=val&&hit?[...hit.querySelector('.pn').textContent][0]:'—';av.classList.toggle('is-none',!val)}if(sb)sb.textContent=val&&hit?(hit.dataset.sub||''):'点击选择';box.classList.add('collapsed');box.querySelector('.picker-head')?.setAttribute('aria-expanded','false')}if(id==='pickChar')suggestLinkedUU()}
 function suggestLinkedUU(){const charId=$('#pickChar').value,linked=db.uus.find(u=>u.linkedCharId===charId);if(linked)setPick('pickUU',linked.id)}
 function saveChatSetup(id){const c=db.chats.find(x=>x.id===id);c.charId=$('#pickChar').value;c.uuId=$('#pickUU').value;const ch=db.chars.find(x=>x.id===c.charId),uu=db.uus.find(x=>x.id===c.uuId),opens=getCharOpenings(ch);c.charName=ch?.name||'';c.uuName=uu?.name||'';c.title=$('#pickTitle').value||'新聊天';c.openingIndex=0;const old=(c.messages||[]).findIndex(m=>m.isOpening);if(opens.length){const openingMsg={role:'assistant',content:opens[0],isOpening:true,openingIndex:0};if(old>=0)c.messages[old]=openingMsg;else c.messages.unshift(openingMsg)}save();closeModal();render()}
 function openChat(id){activeChat=id;page='chat';closeSidebar();render()}
@@ -973,8 +991,11 @@ function noticeAccepted(){try{return localStorage.getItem(NOTICE_KEY)==='1'}catc
 function showUserNotice(review){const body=USER_NOTICE_SECTIONS.map(s=>`<div style="margin-bottom:14px"><h3 style="margin:0 0 5px;font-size:14px">${esc(s.title)}</h3><p style="margin:0;white-space:pre-wrap;font-size:12.5px;line-height:1.8;color:var(--muted)">${esc(s.body)}</p></div>`).join('');
  $('#modalRoot').innerHTML=`<div class="modal-back" style="z-index:400"><div class="modal" style="display:flex;flex-direction:column;max-height:88dvh"><div class="modal-head"><h2>用户须知</h2>${review===true?'<button class="icon-btn" onclick="closeModal()">×</button>':''}</div><div style="overflow:auto;flex:1"><p style="margin:0 0 14px;font-size:13px;line-height:1.8;font-weight:600">${esc(USER_NOTICE_INTRO)}</p>${body}</div><div class="modal-actions" style="flex-direction:column;align-items:stretch"><button class="btn primary" onclick="acceptNotice(${review===true})">${review===true?'我已阅读':'我已阅读并同意'}</button>${review===true?'':'<div class="desc" style="text-align:center">点击后将不再显示，之后可在 设置 → 用户须知 再次查看</div>'}</div></div></div>`}
 function acceptNotice(review){try{localStorage.setItem(NOTICE_KEY,'1')}catch{}closeModal()}
-const CURRENT_VERSION='v6.8';
+const CURRENT_VERSION='v6.9';
 const CHANGELOG=[
+ {date:'2026-12-15',version:'v6.9',items:[
+  {type:'优化',text:'新建聊天 / 更换人设：CHAR、UU 选择改成卡片式并可收起展开，默认收起，只显示当前选择（头像字 + 名称 + 简介），点开后带搜索的列表，选定后自动收起'}
+ ]},
  {date:'2026-12-15',version:'v6.8',items:[
   {type:'调整',text:'回复改为「一次性显示」：生成中只显示「正在生成回复… 已用时」，完成后整段一起出现，不再一段一段、一行一行往外冒；API 设置里可切回流式'}
  ]},
